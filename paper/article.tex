@@ -1,0 +1,839 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm,top=25mm,bottom=28mm,headheight=14pt,headsep=5mm]{geometry}
+\usepackage{fancyhdr,tabularx,color}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counting longest induced paths by turns in six-row grids},pdfauthor={Bowen Zuo and Xiaojuan Luo},pdfsubject={Preprint}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Longest induced paths in six-row grids}
+\fancyhead[R]{\small B. Zuo and X. Luo}
+\fancyfoot[L]{\footnotesize\scshape Preprint}
+\fancyfoot[R]{\small\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varnothing}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\tabhead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\ruler}{\noalign{\hrule height .6pt}\noalign{\vskip 2pt}}
+\newcommand{\thinruler}{\noalign{\vskip 2pt}\noalign{\hrule height .35pt}\noalign{\vskip 2pt}}
+\setlength{\footskip}{14mm}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.2em}
+\renewcommand{\arraystretch}{1.14}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\LARGE\bfseries Counting longest induced paths by turns\\[3pt]in six-row grids\par}
+\vspace{4mm}
+{\large Bowen Zuo\qquad Xiaojuan Luo\textsuperscript{*}\par}
+\vspace{1.5mm}
+{\small East China University of Science and Technology\\
+\href{mailto:blackwhitez246@gmail.com}{\texttt{blackwhitez246@gmail.com}}\quad
+\href{mailto:luoxj@ecust.edu.cn}{\texttt{luoxj@ecust.edu.cn}}\\
+\textsuperscript{*}Corresponding author\par}
+\end{center}
+\begin{abstract}
+We count maximum-cardinality induced paths in a fixed six-row rectangular grid by
+width and number of turns. A column transfer with 251 states gives a rational
+generating function whose denominator divides
+$(1-x^4y^{10}-x^8y^{12})^2$. The four width classes modulo four have the
+same exponential growth rate, the fourth root of the golden ratio. Only classes
+zero and one have a linear factor in the leading term. We trace this distinction to
+the cyclic components visited by a single accepting walk. An integer polynomial
+identity on all transfer states certifies the generating function for every width.
+\end{abstract}
+
+\section{The enumeration problem}
+A snake in a $6\times n$ rectangle is a nonempty set of cells whose graph under
+side adjacency is a path. All shared sides give edges. A single cell is allowed,
+and the two endpoints of a longer path are unrestricted. Write $T_n$ for the
+largest possible number of cells. A \emph{turn} is a degree-two cell with one
+horizontal and one vertical incident edge. For a snake $S$ let $t(S)$ be its
+number of turns, and set
+\[
+ f_n(y)=\sum_{|S|=T_n} y^{t(S)},\qquad
+ F(x,y)=\sum_{n\ge1}x^nf_n(y),\qquad a_n=f_n(1).
+\]
+We count sets in fixed coordinates. Reversing a traversal gives the same set.
+Translates or reflections that change the set count separately. At width two
+the eight largest snakes all have nine cells, yet four have four turns and four
+have five. This distinction disappears when one tracks only area and connectivity.
+
+\begin{thm}\label{thm:series}
+Put $u=x^4$ and $D=1-uy^{10}-u^2y^{12}$. With the polynomials specified
+in Table~\ref{tab:numerators}, the series including all small widths is
+\begin{equation}\label{eq:series}
+ F(x,y)=\frac{P_0(u,y)+xP_1(u,y)}{D^2}
+       +\frac{x^2P_2(u,y)+x^3P_3(u,y)}{D}.
+\end{equation}
+\end{thm}
+\noindent The proof starts with a deterministic transfer for all snakes. Two bounds on the
+adjusted area of a prefix retain every optimum in a finite band. Cutting the
+remaining walks at ten specified vertices explains the two powers of $D$.
+Section~\ref{sec:certificate} proves \eqref{eq:series} directly from the band,
+independently of the cut decomposition.
+
+\tabhead{Earlier work.}
+Blondin Mass\'e, Goupil and Lapointe~\cite[Table~2]{BGL} tabulate
+maximum-area snakes for several rectangles. L'Heureux~\cite[\S\S3.3.3--3.3.4]{LH}
+uses a transfer by area and number of components. Niu~\cite[Theorem~2 and
+Tables~1--3]{Niu} gives the maximum area at height six. McIlwain's proof
+text~\cite{McI} also treats the area for $n>6$. The proof below is independent of that text, and we did not run its code.
+Here the transfer retains individual column labels and charges turns when
+both adjacent columns are known. Section~\ref{sec:totals} compares the totals
+with the earlier fixed counts.
+
+\clearpage
+\begin{table}[t]
+\centering
+\caption{Numerator data. Each row adds $u^ky^b\sum_{i=0}^s c_i y^i$ to $P_j$.
+The coefficient lists include internal zeros.}\label{tab:numerators}
+\medskip
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}rrrl@{}}
+\ruler
+$j$ & $k$ & $b$ & $(c_0,\ldots,c_s)$\\
+\thinruler
+% BEGIN NUMERATOR ROWS
+0 & 1 & 6 & $4,4,12,8,4$\\
+0 & 2 & 12 & $8,12,20,36,16,20,4,-8,-4$\\
+0 & 3 & 18 & $-4,4,8,20,12,32,4,8,-4,0,-4$\\
+0 & 4 & 24 & $-8,-4,-16,-4,0,-8,20,-28,16,-28,8,-4,4$\\
+0 & 5 & 31 & $-8,0,-20,4,-20,4,-4,-12,0,-24,0,-12$\\
+0 & 6 & 38 & $-4,0,-8,0,-4,0,4,0,4$\\
+\thinruler
+1 & 0 & 0 & $1$\\
+1 & 1 & 10 & $2$\\
+1 & 2 & 12 & $-2,0,2,4,8,8,2,4,-3$\\
+1 & 3 & 22 & $2,8,8,4,0,-8,-4,-4$\\
+1 & 4 & 24 & $1,0,-2,-4,-4,-8,2,4,4,16,-2,8,0,0,2$\\
+1 & 5 & 34 & $-4,0,-6,0,4,0,14,0,12,0,4$\\
+\thinruler
+2 & 0 & 4 & $4,4$\\
+2 & 1 & 8 & $16,16,56,32,16,0,-4,-4$\\
+2 & 2 & 16 & $-4,0,-16,-12,-56,-32,-16$\\
+2 & 3 & 20 & $-16,-16,-56,-32,-12,0,8,0,4$\\
+\thinruler
+3 & 0 & 8 & $2$\\
+3 & 1 & 15 & $4,0,4$\\
+3 & 2 & 22 & $2,0,4,0,2$\\
+% END NUMERATOR ROWS
+\thinruler
+\end{tabular}
+\end{table}
+
+\noindent
+Let $B_0=0$, $B_1=1$ and $L_0=2$, $L_1=1$. Both sequences satisfy
+$v_{q+2}=v_{q+1}+v_q$. Thus $B_q$ and $L_q$ are the Fibonacci and Lucas numbers.
+
+\begin{cor}\label{cor:totals}
+For $n=4q+j>0$, the following table gives every total.
+\begin{center}
+\begin{tabular}{@{}ccll@{}}
+\ruler
+$j$ & Range & $a_{4q+j}$ & All remaining positive widths\\
+\thinruler
+0 & $q\ge3$ & $(32q-46)L_q+122B_q$ & $a_4=32,\ a_8=168$\\
+1 & $q\ge2$ & $16L_q+(20q-56)B_q$ & $a_1=1,\ a_5=4$\\
+2 & $q\ge2$ & $8L_{q-1}$ & $a_2=8,\ a_6=136$\\
+3 & $q\ge1$ & $10B_{q+1}$ & $a_3=2$\\
+\thinruler
+\end{tabular}
+\end{center}
+For $\varphi=(1+\sqrt5)/2$ and each $j\in\{0,1,2,3\}$,
+\begin{equation}\label{eq:rate}
+ \lim_{q\to\infty}a_{4q+j}^{1/(4q+j)}=\varphi^{1/4}>1.
+\end{equation}
+In the order $j=0,1,2,3$ the respective asymptotic equivalents are
+\begin{equation}\label{eq:mainterms}
+ 32q\varphi^q,\qquad 4\sqrt5\,q\varphi^q,\qquad
+ 8\varphi^{q-1},\qquad 2\sqrt5\,\varphi^{q+1}.
+\end{equation}
+\end{cor}
+
+\clearpage
+\section{One accepting walk for each snake}\label{sec:frontier}
+Number the rows $0,\ldots,5$ from the top. Identify a row set $I$ with
+the mask $\sum_{i\in I}2^i$. Every edge reads one mask, including a real empty
+column. The start state $s$ and the closed state $d$ each have a loop labelled
+zero. The latter has no other outgoing edge. The remaining states have the form
+$(a,\ell,\Pi)$. Here $a\ne\eps$ is the last column, $\ell$ its intersection with
+the preceding column, and $\Pi$ the partition of \emph{all} rows of $a$ by
+connectivity in the induced graph read so far. With
+$\nu_a(i)=|\{i-1,i+1\}\cap a|$, the current degree at row $i$ is
+$\nu_a(i)+\one_{i\in\ell}$. For the first nonempty column after $s$, take
+$a,\ell,\Pi$ empty.
+
+\tabhead{Reading a nonempty mask $b$.}
+Perform the following operations in order. A failed test removes the
+transition for that label.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Add every vertical edge of $b$ and every horizontal edge on $a\cap b$.
+Reject if any old or new degree exceeds two or any block of $\Pi$ misses $b$.
+\item Start with the vertical runs of $b$ as groups. For each old block $C$,
+locate the rows of $C\cap b$ in the current groups. Reject if two such rows
+are in the same group. Otherwise merge all groups met by these rows. The
+resulting groups form $\Pi'$.
+\item A group is saturated if every cell of that group in $b$ already has
+degree two. If some group is saturated, reject when there is more than one
+group and go only to $d$ otherwise. If no group is saturated, go only to
+$(b,a\cap b,\Pi')$, even when $\Pi'$ has one block.
+\end{enumerate}
+A real empty column after an ordinary state leads to $d$ exactly when
+$\Pi$ has one block. At the virtual right boundary accept $d$ and the
+one-block ordinary states. This boundary consumes no column and contributes no factor of $x$. The start state
+does not accept.
+
+\tabhead{Turn weights.}
+On leaving an ordinary state charge
+\[
+ \tau(a,\ell,b)=
+ \#\{i\in a:\nu_a(i)=1,\ \one_{i\in\ell}+\one_{i\in b}=1\}.
+\]
+This applies also to $b=\eps$. On direct closure by a nonempty $b$ add
+$\tau(b,a\cap b,\eps)$. At a virtual boundary charge $\tau(a,\ell,\eps)$
+in an ordinary accepting state and zero in $d$. All other charges vanish. A single column has no horizontal neighbours and hence no turns.
+Write $t_e$ for the edge charge and $h_i$ for the terminal charge.
+
+\begin{lem}\label{lem:bijection}
+Accepted words correspond bijectively to snakes and preserve width, area
+and turns.
+\end{lem}
+\begin{proof}
+Induct on the number of real columns read. An active prefix is a forest of maximum degree two. Each component has one
+frontier block and a cell with degree to spare there. Indeed, contracting
+the old trees and the new vertical runs preserves cycle rank. A previously
+unprocessed tree closes a cycle exactly when two of its contacts meet one
+current group. A missing or saturated block cannot connect farther right.
+Thus the transition maintains the invariant. All turns behind the frontier
+have been settled exactly once. Closure leaves a single path with all charges
+settled.
+
+Conversely, the nonempty columns of a snake are consecutive. Before its last
+one every prefix component must join the next column with an available degree.
+No degree or cycle test fails. Its last column gives one block, and the two
+closure cases are disjoint. Leading and trailing zeros have unique readings.
+A set determines its word, and a state and label determine at most one edge. Conversely the word recovers the entire cell set.
+\end{proof}
+
+\clearpage
+\section{Keeping all optimum walks in a finite band}\label{sec:band}
+This construction follows the frontier description of Niu~\cite[Lemmas~3--6,
+Definitions~9 and~11, Lemmas~12--13]{Niu}. For an optimum value one can
+aggregate final labels by a maximum. For enumeration we retain every labelled
+edge, even if endpoints agree. We do not assume periodicity of a value vector
+or use the bound of \cite[Lemma~16]{Niu} as a counting identity.
+
+Give each column the weight $w(b)=4|b|-15$. Generate the full reachable
+graph, then restrict to vertices from which acceptance is possible. Call
+this graph $\mathcal C$. This restriction uses no area information. At height
+six the area formula of~\cite{Niu} is
+\[
+ (T_1,\ldots,T_6)=(6,9,14,17,21,24),\qquad
+ T_{4q+j}=15q+(2,6,10,14)_j\quad(4q+j\ge7).
+\]
+Thus the optimum adjusted weight at positive width is
+\begin{equation}\label{eq:opt}
+ d_n=4T_n-15n=
+ \begin{cases}6& n=2,6,\\8+(n\bmod4)&\text{otherwise}.\end{cases}
+\end{equation}
+
+\begin{lem}\label{lem:band}
+Let $U_i$ be the maximum weight from $s$ to $i$ and $V_i$ the maximum from
+$i$ to any accepting state, allowing empty walks. Both are finite,
+$U_i+V_i\le11$, and the prefix weight $z$ at any visit to $i$ on an optimum
+walk of width $n$ satisfies $d_n-V_i\le z\le U_i$.
+\end{lem}
+\begin{proof}
+Any positive cycle in $\mathcal C$ could be reached, repeated arbitrarily
+often and followed by a fixed accepting suffix. This would contradict
+\eqref{eq:opt}. Deleting cycles cannot decrease the weight, so walks of at
+most $|\mathcal C|-1$ edges attain the maxima. Concatenating two maximizing
+walks at $i$ gives the bound on their sum. At the specified visit the suffix
+has weight $d_n-z\le V_i$. The lower bound requires optimality, as arbitrarily
+many leading zeros can give arbitrarily negative prefix weights.
+\end{proof}
+
+\tabhead{Reconstructing the bounds.}
+Initialize $U_s=0$, $V_i=0$ at accepting states and all unassigned entries
+to $-\infty$. Retain old values in each synchronous pass. For every edge
+$i\to k$ of weight $w$ maximize $U_k$ against $U_i+w$ and $V_i$ against
+$w+V_k$ using the previous pass. Check
+\begin{equation}\label{eq:local}
+ U_s=0,\quad V_i\ge0\ \text{at acceptance},\quad
+ U_i+w\le U_k,\quad w+V_k\le V_i .
+\end{equation}
+Summing around any cycle rules out positive weight independently.
+Tight-edge walks from $s$ and to terminals of suffix bound zero certify equality
+with the actual maxima.
+
+\tabhead{Transfer matrix.}
+Set aside widths two and six. Enumerate the pairs $(i,z)$ with
+$8-V_i\le z\le U_i$, at most four per vertex. Lift each edge labelled $b$
+to $(i,z)\to(k,z+w(b))$ whenever both pairs occur. Start at $(s,0)$ and
+accept pairs with $i$ accepting and $8\le z\le11$. Keep only pairs reachable
+from the start and able to reach acceptance. Let $M_{pr}(y)$ sum $y^{t_e}$
+over all labelled edges $p\to r$, let the column $f$ have entry $y^{h_i}$
+at accepting pairs and zero elsewhere, and let $e$ be the unit row at the start.
+
+For example, the two masks 7 and 56 give distinct completions of the
+one-column prefix 12 in the unrestricted graph. They have the same area and
+turn count. Discarding one before optimizing changes a multiplicity while
+leaving the best area for that prefix unchanged.
+
+\clearpage
+\begin{prop}\label{prop:transfer}
+The generating function over $\Z[y][[x]]$ satisfies
+\begin{equation}\label{eq:matrix}
+ F=R+e(I-xM)^{-1}f,
+\end{equation}
+where
+\[
+ R=x^2(4y^4+4y^5)+x^6(16y^8+16y^9+56y^{10}+32y^{11}+16y^{12}).
+\]
+\end{prop}
+\begin{proof}
+Lemma~\ref{lem:band} retains all optimum walks at ordinary widths.
+Every accepting weight in the band satisfies $z\equiv n\pmod4$, so its value
+in $[8,11]$ must equal the ordinary target. The two exceptional widths have
+maximum weight six and hence no band walk. For each, begin with weight one
+at $s$ on the original graph. Multiply on every step by $v^{|b|}y^{t_e}$,
+sum over labels and multiply by the terminal factors before summing over
+terminals. The leading coefficients in $v$ at degrees nine and 24 are the two
+coefficients of $R$ displayed above. The start does not accept, and the
+constant matrix of $I-xM$ is the identity.
+\end{proof}
+
+\section{Where the two denominator powers come from}\label{sec:cut}
+Breadth-first search from state zero in mask order $0,\ldots,63$ gives each
+new state its next number. Order band pairs lexicographically by original number
+and $z$. After trimming, renumber from zero in this order.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\ruler
+Graph & States & Labelled edges & Accepting states\\
+\thinruler
+Reachable graph & 471 & 4795 & 140\\
+$\mathcal C$ &403&4012&140\\
+Band before trimming &294&493&24\\
+Trimmed band &251&423&23\\
+\thinruler
+\end{tabular}
+\end{center}
+The accepting column before trimming counts eligible pairs regardless of
+reachability. One such pair disappears on trimming.
+The first unchanged passes for $U,V$ are 11 and 10. Their ranges are
+$[-11,11]$ and $[-3,11]$, with $V_s=\max_{i\ {\rm accepting}}U_i=11$.
+There are respectively $11,6,3,3$ accepting pairs of weights $8,9,10,11$.
+The files \file{potentials.tsv}, \file{states.tsv} and \file{edges.tsv}
+record these integers and the labelled graph.
+
+\subsection{Marked vertices and reflection}
+Mutual reachability gives 155 singleton components without loops and the five
+cyclic components below. In each component we mark two vertices at which to split walks. The symbol $B$
+denotes a pair of vertices, distinct from a Fibonacci number $B_q$.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrl@{}}
+\ruler
+Least vertex & Vertices & Internal edges & Type & Marked vertices\\
+\thinruler
+35&22&24&$A_3$&154, 188\\
+36&22&24&$A_4$&155, 189\\
+37&22&24&$A_5$&156, 190\\
+38&22&24&$A_6$&157, 191\\
+243&8&8&$B$&243, 247\\
+\thinruler
+\end{tabular}
+\end{center}
+At weight $k$ the pair $A_k$ consists of $(45,37,\{13,32\})$ and
+$(45,41,\{1,44\})$, using masks for blocks. Both have internal outdegree
+two, the other twenty vertices outdegree one. Pair $B$ has weight one and
+profiles $(21,21,\{4,17\})$ and $(42,42,\{8,34\})$.
+Reflecting all six bits of every mask, contact set and block preserves every
+charge and both potentials. It exchanges the two cuts in each pair.
+
+\clearpage
+\subsection{Segments between successive cuts}
+A segment begins at $s$ or at one actual marked vertex. Stop at the next visit
+to a cut. At any intervening accepting vertex record the option of ending
+there, then continue the search for longer segments. Write $E_j$ for an exit
+at weight $8+j$. None of the ten cuts is accepting. The following recursion
+starts with $H=\eps$ and $m=t=0$ for each source.
+\begin{quote}\small
+\begin{tabbing}
+\hspace{1.3em}\=\hspace{1.3em}\=\kill
+$\operatorname{Visit}(v,H,m,t)$\\
+\>If $m>0$ and $v$ is a cut, record $x^my^t$ for its type and return.\\
+\>Check $v\notin H$.\\
+\>If $v$ accepts, record $x^my^{t+h_v}$ for $E_{z(v)-8}$.\\
+\>For each labelled edge $(v,b,w,t_e)$ call\\
+\>\>$\operatorname{Visit}(w,H\cup\{v\},m+1,t+t_e)$.
+\end{tabbing}
+\end{quote}
+The check succeeds on every branch, covers all 251 vertices and gives maximum
+length 13. Reflection takes either starting vertex to its partner with the same
+distribution of target type, length and turns. This allows us to reuse one
+suffix series for a pair. Each incoming label is still counted separately.
+At a join the actual landing vertex fixes the starting vertex of the next
+segment. The visits to marked vertices determine the splitting uniquely. Neither a factor of two nor a division by two occurs.
+
+\tabhead{The length polynomials.}
+At $y=1$ put
+\[
+\begin{aligned}
+ W&=x^4+x^8,& K_1&=x+2x^5,& O_1&=2x^8,\\
+ J_1&=x^3+2x^7,& H_1&=6x^2+17x^6+11x^{10},\\
+ L_*&=2x^6+4x^{10},& M_*&=6x^5+10x^9+2x^{13}.
+\end{aligned}
+\]
+In the table a target followed by a polynomial gives the series of segments
+to that target from a single actual source. All unlisted entries vanish.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\ruler
+Source & Next cut & Exit\\
+\thinruler
+$s$ & $A_3(4x^3+30x^7+22x^{11})$ & $E_0(16x^4+36x^8+8x^{12})$\\
+ & $A_4(2x^4+4x^8),\ A_5(4x^9)$ & $E_1(x+8x^9)$\\
+ & $A_6(2x^2+4x^6),\ B(8x^5+4x^9)$ & \\
+\thinruler
+$A_3$ & $A_3 W$ & $E_0 K_1$\\
+$A_4$ & $A_4 W$ & $E_0 O_1,\ E_1 K_1$\\
+$A_5$ & $A_5 W,\ A_3 L_*$ & $E_0 J_1,\ E_1 O_1,\ E_2 K_1$\\
+$A_6$ & $A_6 W,\ A_3 M_*,\ A_4 L_*$ &
+ $E_0 H_1,\ E_1 J_1,\ E_2 O_1,\ E_3 K_1$\\
+$B$ & $B x^4,\ A_3 x^6$ & $E_0 J_1$\\
+\thinruler
+\end{tabular}
+\end{center}
+
+\tabhead{Return words.}
+From the first (smaller-numbered) vertex of any $A_k$, the mask word
+$(59,2,59,45)$ reaches its partner in four columns, adds 15 cells and
+charges ten turns. The word $(43,42,43,45,53,21,53,45)$ returns to the
+first vertex in eight columns, adds 30 cells and charges twelve turns.
+At the second vertex use the reflected words. In $B$, the word
+$(53,45,43,42)$ from the first vertex reaches its partner and charges six
+turns. Appendix~\ref{app:segments} reproduces from \file{segments.tsv} the multiplicity, bidegree and an
+actual mask word for each of the 107 nonzero segment terms. The file uses labels
+\file{T0} through \file{T3} for $E_0$ through $E_3$.
+
+\clearpage
+\subsection{Reachability, compatible chains and periodicity}
+Each initial word below ends at a cut of the indicated type. From the first
+vertex use the last mask shown, and from the second use its reflection.
+One may insert any number of four-column returns before the last mask,
+reflecting the continuation at each change of side.
+\begin{center}
+\small
+\begin{tabular}{@{}clccc@{}}
+\ruler
+$j$ & Initial word & Cut & Last mask from first & Least width\\
+\thinruler
+0 & $(59,41,45)$ & $A_3$ & $(59)$ & 4\\
+1 & $(59,42,43,45)$ & $A_4$ & $(59)$ & 5\\
+2 & $(63,33,46,43,45,53,21,53,45)$ & $A_5$ & $(59)$ & 10\\
+3 & $(59,45)$ & $A_6$ & $(59)$ & 3\\
+\thinruler
+\end{tabular}
+\end{center}
+Together with the single full column these words reach every positive width
+except two and six, each with terminal weight $8+j$. Conversely,
+\eqref{eq:local} bounds the weight by 11, and the congruence modulo four
+lowers the bound to $8+j$. The unrestricted area calculation handles widths
+two and six. Thus the certificate also checks \eqref{eq:opt} independently.
+
+For example, $(59,45,55,16,55,45,59)$ uses the four-column segment from
+191 to 157. It has width seven, area 29 and 18 turns. Requiring a return to
+the original side would lose this path. In units of four columns the two
+return lengths at $A_k$ are one and two, in arbitrary order. They give the
+factor $(1-u-u^2)^{-1}$ with no restriction on the parity of the number of
+returns. Pair $B$ has only one four-column continuation.
+
+The only links between different $A$ components are $A_5\to A_3$,
+$A_6\to A_3$ and $A_6\to A_4$. In particular no walk can visit three of
+them. The following rows give compatible segments on a single walk attaining
+each upper bound.
+\begin{center}
+\small
+\begin{tabular}{@{}clcc@{}}
+\ruler
+$j$ & Walk through cut types & Segment lengths & Maximum number of $A$ components\\
+\thinruler
+0 & $s\to A_6\to A_3\to E_0$ & $(2,5,1)$ & 2\\
+1 & $s\to A_6\to A_4\to E_1$ & $(2,6,1)$ & 2\\
+2 & $s\to A_5\to E_2$ & $(9,1)$ & 1\\
+3 & $s\to A_6\to E_3$ & $(2,1)$ & 1\\
+\thinruler
+\end{tabular}
+\end{center}
+Only $A_5,A_6$ can exit to $E_2$, and only $A_6$ to $E_3$. Neither has
+an incoming segment from another $A$. For the first two classes the returns
+can be distributed between two components of equal growth, producing a
+linear factor.
+
+\subsection{The turn variable}
+Each $A$ now contributes the denominator $D$. The apparent additional
+factor from $B$ is $1-x^4y^6$. Put $K=xy^5+x^5(y^{12}+y^{14})$.
+The exits from $A_3$ give $K$, so its full suffix is $K/D$. The direct
+exits from $B$ give $x^2y^2K$ and its link to $A_3$ gives $x^6y^{12}$.
+The suffix from $B$ reduces to
+\[
+ \frac{x^2y^2K+x^6y^{12}K/D}{1-x^4y^6}
+ =\frac{x^2y^2(1+x^4y^6)K}{D},
+ \qquad D+x^4y^{10}=1-x^8y^{12}.
+\]
+All other links are acyclic between components. At each source, add its
+exit polynomial to the sum of each link polynomial times the suffix at
+its target. Moving the return term to the left divides by $D$ at an $A$
+component. Backward substitution gives at most $D^2$ in classes zero and
+one, at most $D$ in classes two and three.
+
+\clearpage
+\section{A polynomial certificate on every row}\label{sec:certificate}
+\begin{proof}[Proof of Theorem~\ref{thm:series}]
+We give a finite check that bypasses the classification of cyclic components.
+Put $G_n=M^nf$ for $n\ge0$ and $G_n=0$ for $n<0$. Each entry for $n\ge0$
+counts suffixes of length $n$ from one actual vertex, with the terminal
+turn charge included. Define
+\begin{equation}\label{eq:H}
+\begin{aligned}
+ H_n={}&G_n-2y^{10}G_{n-4}+(y^{20}-2y^{12})G_{n-8}\\
+       &\quad+2y^{22}G_{n-12}+y^{24}G_{n-16}.
+\end{aligned}
+\end{equation}
+This is the coefficient vector after multiplying by $D^2$. For $n\ge16$
+all the indices in \eqref{eq:H} are nonnegative, so $H_{n+1}=MH_n$.
+Consequently a single zero \emph{vector} at or beyond that index suffices.
+
+Use integer arrays indexed by the degree in $y$. In particular equality at
+$y=1$ would be insufficient. Here is the complete computation of the
+remaining polynomial identities, with start vertex zero.
+\begin{quote}
+\small
+\begin{tabbing}
+\hspace{1.4em}\=\hspace{1.4em}\=\kill
+Set $G_0=f$.\\
+For $n=1,\ldots,25$ do\\
+\>Set $G_n=0$ in all 251 rows.\\
+\>For each labelled edge $(i,b,k,t)$ do\\
+\>\>Add $y^tG_{n-1}[k]$ to $G_n[i]$.\\
+Compute $H_0,\ldots,H_{25}$ by \eqref{eq:H}, with negative indices zero.\\
+Check $H_{25}[i]=0$ in every row.\\
+Set $Q=D^2R+\sum_{n=0}^{24}x^n H_n[0]$.\\
+Check $Q=P_0+xP_1+D(x^2P_2+x^3P_3)$ coefficient by coefficient.
+\end{tabbing}
+\end{quote}
+For reproducibility the numbers of nonzero rows of $H_n$, in order, are
+\[
+\begin{array}{r|rrrrrrrrrrrrr}
+ n=0,\ldots,12&23&51&66&77&78&96&101&108&101&119&118&116&101\\
+ n=13,\ldots,25&119&118&116&101&111&100&80&57&30&8&7&5&0
+\end{array}
+\]
+The polynomial $Q$ has 148 nonzero terms and degrees 24 in $x$ and 46 in $y$.
+Expanding the 113 nonzero coefficients of Table~\ref{tab:numerators} gives
+exactly this $Q$. Since $H_{25}=0$, the recurrence gives $H_n=0$ for all
+$n\ge25$. Equation~\eqref{eq:matrix} now gives $D^2F=Q$, proving the claim.
+\end{proof}
+
+\tabhead{Two ways to recompute the certificate.}
+The recurrence
+\[
+ H_{-1}=0,\qquad H_n=MH_{n-1}+([x^n]D^2)f
+\]
+avoids storing all layers of $G$. The program \file{rational.py} uses this
+recurrence and also clears denominators in the cut decomposition.
+The checker \file{verify.py} imports none of the generation routines. It
+scans masks in reverse order and takes a representative prefix at each state.
+For each next mask it rebuilds the complete cell graph, tests degrees and
+checks that every component has one fewer edge than vertices. It then tests
+available frontier degrees and computes each charge by the difference in
+settled turns. Lemma~\ref{lem:bijection} ensures independence of the
+representative. The checker verifies every inequality in \eqref{eq:local}
+and the tight walks. Starting from $s$ it needs only $z+V_i\ge8$, since
+$z\le U_i$ is automatic. It compares the labelled graph and computes
+\eqref{eq:H} on every row.
+
+\clearpage
+\section{Totals and exponential growth}\label{sec:totals}
+\begin{proof}[Proof of Corollary~\ref{cor:totals}]
+Let $d(u)=1-u-u^2$ and $p_j(u)=P_j(u,1)$. Summing the coefficients in
+each row of Table~\ref{tab:numerators} gives
+\[
+\begin{aligned}
+ p_0&=32u+104u^2+76u^3-52u^4-92u^5-8u^6,\\
+ p_1&=1+2u+23u^2+6u^3+17u^4+24u^5,\\
+ p_2&=8+128u-136u^2-120u^3,\\
+ p_3&=2+8u+8u^2.
+\end{aligned}
+\]
+The generating functions of $B_q$ and $L_q$ are respectively
+$\mathcal B=u/d$ and $\mathcal L=(2-u)/d$. Formal differentiation with
+respect to $u$ weights a coefficient by its index after multiplication by $u$.
+Clearing $d^2$ verifies each of the following identities in $\Z[u]$.
+\[
+\begin{aligned}
+ p_0/d^2&=32u\mathcal L'-46\mathcal L+122\mathcal B+92-76u-8u^2,\\
+ p_1/d^2&=20u\mathcal B'-56\mathcal B+16\mathcal L-31+24u,\\
+ p_2/d&=8u\mathcal L+8+120u,\\
+ p_3/d&=10/d-8 .
+\end{aligned}
+\]
+In the first line the constant term vanishes, excluding the empty rectangle.
+In the third line the coefficient of $u$ is $8L_0+120=136$. Reading all
+four lines at $u^q$ proves the formulas and their exact exceptional ranges.
+
+With $\psi=(1-\sqrt5)/2$, the initial values and recurrence give
+\[
+ L_q=\varphi^q+\psi^q,\qquad B_q=(\varphi^q-\psi^q)/\sqrt5 .
+\]
+As $|\psi|<1$, substitution gives \eqref{eq:mainterms} with positive leading
+constants in all four classes. Taking logarithms and dividing by $4q+j$
+makes the terms of order $\log q$ negligible and sends $q\log\varphi/(4q+j)$
+to $\tfrac14\log\varphi$. Exponentiating proves \eqref{eq:rate}. The
+equivalents hold on the full classes, so no further periodic subdivision is
+needed.
+\end{proof}
+
+\subsection{Comparison with fixed counts}
+Table~2 of Blondin Mass\'e, Goupil and Lapointe~\cite{BGL} gives, for six rows
+and widths two through ten, the totals
+\[
+ 8,\ 2,\ 32,\ 4,\ 136,\ 10,\ 168,\ 32,\ 8 .
+\]
+For these widths the optimum drops strictly on removing a row or a column,
+as the small area tables in~\cite{BGL,Niu} show. Thus all optimal sets
+touch each of the four sides and fixing the bounding box gives the same count.
+In L'Heureux~\cite[Appendix B, Table B.1]{LH}, taking the fixed counts
+with base six and heights six through nineteen gives, after transposing,
+\[
+ 136,\ 10,\ 168,\ 32,\ 8,\ 20,\ 444,\ 72,\ 24,\ 30,\ 940,\ 184,\ 32,\ 50 .
+\]
+For instance, the fixed column at width six gives 136, whereas the free column gives 34. An independent
+coefficient expansion at $y=1$ agrees with both lists of fixed counts.
+
+\clearpage
+\section{Checks and reproducibility}\label{sec:checks}
+\paragraph{Boundary and multiplicity tests.}
+The single full column, mask 63, contributes exactly once with no turns.
+Omitting saturated closure lowers the maximum from 14 to 13 on a $3\times6$
+grid. On its transpose the maximum stays at 14 but 447 legal sets disappear.
+If one instead adds a second way to accept an active connected frontier, the
+extendible word $(1,1)$ is accepted twice. For first mask 12, last masks 7
+and 56 tie and must both survive. Omitting only the turn charge at the
+virtual right boundary changes $f_3(y)$ from $2y^8$ to $2y^5$ without
+changing $f_3(1)$.
+
+The tests compare the acceptance multiplicity for each prefix and final
+mask before maximizing. They cover all 528448 cell sets on grids of sizes
+$6\times1$, $6\times2$, $6\times3$ and $3\times6$. A separate test
+tries all 64 last masks on a representative of each of the 471 reachable
+states. All turn coefficients through width 32 agree with the unrestricted
+transfer. The argument for arbitrary widths uses the invariant and the
+polynomial certificate.
+
+\paragraph{Offline verification.}
+In the directory of the supplied certificate, run the commands below with
+Python 3.12.3 and the standard library. Leave assertions enabled.
+\begin{quote}
+\begin{verbatim}
+sha256sum -c PROOF.sha256
+python3 -IB verify.py
+python3 -IB replay.py
+python3 -IB text_audit.py
+\end{verbatim}
+\end{quote}
+The first command checks the computation manifest. The next two verify the
+certificate and regenerate the tables in a temporary directory for bytewise
+comparison. The last checks the companion text \file{CANDIDATE.md}
+against the numerator rows, mask witnesses, residual support sizes and length
+data. The SHA-256 digest of \file{PROOF.sha256} is
+\begin{center}\footnotesize
+\texttt{2bbe05ba23dd5591802d8902227876ac8d6982e08637670b95c4f158561a2620}.
+\end{center}
+
+\paragraph{Contributions and AI assistance.}
+Bowen Zuo discussed the solution strategy and coordinated the research.
+Xiaojuan Luo oversaw the overall research direction. For the AI-assisted
+work, Bowen Zuo provided the ideas, decisions and methods. AI carried out
+tasks including writing the code.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BGL}
+A.~Blondin Mass\'e, A.~Goupil and M.~Lapointe.
+\emph{Tree and Snake Polyominoes of Maximal Area}. GASCom, 2014.
+\url{https://lapointemelodie.github.io/gascom2014.pdf}
+\bibitem{LH}
+R.~L'Heureux. \emph{Recherche des serpents et des for\^ets de serpents
+maximaux dans le plan, approches exhaustives et apprentissage machine}.
+Universit\'e du Qu\'ebec \`a Trois-Rivi\`eres, 2022.
+\url{https://depot-e.uqtr.ca/id/eprint/10534/}
+\bibitem{McI}
+B.~McIlwain. \emph{Prove oeis-a397757}. OMA, pull request 73381,
+29 November 2026. File \file{proofs/oeis-a397757.lean}, commit
+\texttt{16a991bd21cd66e5ac90d6f9dba60d8c35f7dc75}.
+\bibitem{Niu}
+T.~Niu. \emph{The maximum area of a snake polyomino in a $12\times n$
+rectangle}. 2026. \url{https://arxiv.org/abs/2611.26640v1}
+\end{thebibliography}
+\endgroup
+\clearpage
+\appendix
+\section{Segment witnesses}\label{app:segments}
+Each row contributes $c x^m y^t$ from the source to the indicated target type.
+The witness begins at vertex $i$ and ends at $k$. An exit includes the terminal
+charge. For a reflected source use the reflected word. Multiplicities count
+all matching words at the displayed source, with either landing side.
+
+\begin{center}
+\fontsize{9}{10.5}\selectfont
+\renewcommand{\arraystretch}{1.03}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccrrrrrl@{}}
+\ruler
+From & To & $m$ & $t$ & $c$ & $i$ & $k$ & Witness masks\\
+\thinruler
+$s$ & $A_3$ & 3 & 3 & 2 & 0 & 188 & \texttt{59,41,45}\\
+$s$ & $A_3$ & 3 & 4 & 2 & 0 & 188 & \texttt{58,43,45}\\
+$s$ & $A_3$ & 7 & 8 & 4 & 0 & 154 & \texttt{63,33,46,43,45,37,45}\\
+$s$ & $A_3$ & 7 & 9 & 2 & 0 & 188 & \texttt{63,33,61,3,58,43,45}\\
+$s$ & $A_3$ & 7 & 10 & 8 & 0 & 188 & \texttt{63,33,61,6,59,41,45}\\
+$s$ & $A_3$ & 7 & 11 & 6 & 0 & 188 & \texttt{63,33,45,59,2,59,45}\\
+$s$ & $A_3$ & 7 & 12 & 4 & 0 & 188 & \texttt{62,35,61,6,59,41,45}\\
+$s$ & $A_3$ & 7 & 13 & 4 & 0 & 188 & \texttt{62,35,45,59,2,59,45}\\
+$s$ & $A_3$ & 7 & 15 & 2 & 0 & 188 & \texttt{30,51,45,59,2,59,45}\\
+$s$ & $A_3$ & 11 & 14 & 2 & 0 & 188 & \texttt{63,33,62,3,61,37,45,43,42,43,45}\\
+$s$ & $A_3$ & 11 & 16 & 4 & 0 & 188 & \texttt{63,33,62,3,29,53,45,43,42,43,45}\\
+$s$ & $A_3$ & 11 & 18 & 8 & 0 & 154 & \texttt{63,33,61,6,59,41,47,48,23,53,45}\\
+$s$ & $A_3$ & 11 & 20 & 6 & 0 & 188 & \texttt{63,33,59,10,59,37,45,59,2,59,45}\\
+$s$ & $A_3$ & 11 & 22 & 2 & 0 & 188 & \texttt{63,33,59,10,27,53,45,59,2,59,45}\\
+$s$ & $A_4$ & 4 & 5 & 2 & 0 & 189 & \texttt{59,42,43,45}\\
+$s$ & $A_4$ & 8 & 10 & 2 & 0 & 189 & \texttt{63,33,61,5,59,42,43,45}\\
+$s$ & $A_4$ & 8 & 12 & 2 & 0 & 189 & \texttt{62,35,61,5,59,42,43,45}\\
+$s$ & $A_5$ & 9 & 12 & 2 & 0 & 156 & \texttt{63,33,46,43,45,53,21,53,45}\\
+$s$ & $A_5$ & 9 & 14 & 2 & 0 & 190 & \texttt{62,35,29,53,45,43,42,43,45}\\
+$s$ & $A_6$ & 2 & 3 & 2 & 0 & 191 & \texttt{59,45}\\
+$s$ & $A_6$ & 6 & 10 & 2 & 0 & 191 & \texttt{63,33,61,6,59,45}\\
+$s$ & $A_6$ & 6 & 12 & 2 & 0 & 191 & \texttt{62,35,61,6,59,45}\\
+$s$ & $B$ & 5 & 5 & 2 & 0 & 243 & \texttt{63,33,45,53,21}\\
+$s$ & $B$ & 5 & 7 & 4 & 0 & 243 & \texttt{62,35,45,53,21}\\
+$s$ & $B$ & 5 & 9 & 2 & 0 & 243 & \texttt{30,51,45,53,21}\\
+$s$ & $B$ & 9 & 14 & 2 & 0 & 247 & \texttt{63,33,59,10,59,37,45,43,42}\\
+$s$ & $B$ & 9 & 16 & 2 & 0 & 247 & \texttt{63,33,59,10,27,53,45,43,42}\\
+$s$ & $E_0$ & 4 & 6 & 2 & 0 & 214 & \texttt{63,33,45,59}\\
+$s$ & $E_0$ & 4 & 7 & 4 & 0 & 176 & \texttt{63,33,46,59}\\
+$s$ & $E_0$ & 4 & 8 & 4 & 0 & 214 & \texttt{62,35,45,59}\\
+$s$ & $E_0$ & 4 & 9 & 4 & 0 & 114 & \texttt{62,35,29,55}\\
+$s$ & $E_0$ & 4 & 10 & 2 & 0 & 214 & \texttt{30,51,45,59}\\
+$s$ & $E_0$ & 8 & 12 & 4 & 0 & 13 & \texttt{63,33,61,5,59,46,33,63}\\
+$s$ & $E_0$ & 8 & 13 & 2 & 0 & 13 & \texttt{63,33,45,59,6,61,33,63}\\
+$s$ & $E_0$ & 8 & 14 & 8 & 0 & 13 & \texttt{63,33,61,5,59,46,49,31}\\
+$s$ & $E_0$ & 8 & 15 & 8 & 0 & 214 & \texttt{63,33,59,10,59,37,45,59}\\
+$s$ & $E_0$ & 8 & 16 & 4 & 0 & 13 & \texttt{62,35,61,5,59,46,49,31}\\
+$s$ & $E_0$ & 8 & 17 & 8 & 0 & 214 & \texttt{63,33,59,10,27,53,45,59}\\
+$s$ & $E_0$ & 8 & 19 & 2 & 0 & 13 & \texttt{30,51,45,59,6,61,35,62}\\
+$s$ & $E_0$ & 12 & 22 & 2 & 0 & 13 & \texttt{63,33,59,10,59,37,45,59,6,61,33,63}\\
+$s$ & $E_0$ & 12 & 24 & 4 & 0 & 13 & \texttt{63,33,59,10,59,37,45,59,6,61,35,62}\\
+$s$ & $E_0$ & 12 & 26 & 2 & 0 & 13 & \texttt{63,33,59,10,27,53,45,59,6,61,35,62}\\
+$s$ & $E_1$ & 1 & 0 & 1 & 0 & 12 & \texttt{63}\\
+$s$ & $E_1$ & 9 & 14 & 2 & 0 & 14 & \texttt{63,33,46,43,45,53,29,33,63}\\
+$s$ & $E_1$ & 9 & 16 & 4 & 0 & 14 & \texttt{63,33,46,43,45,53,29,35,62}\\
+$s$ & $E_1$ & 9 & 18 & 2 & 0 & 14 & \texttt{62,35,29,53,45,43,46,49,31}\\
+\thinruler
+$A_3$ & $A_3$ & 4 & 10 & 1 & 154 & 188 & \texttt{59,2,59,45}\\
+$A_3$ & $A_3$ & 8 & 12 & 1 & 154 & 154 & \texttt{43,42,43,45,53,21,53,45}\\
+$A_3$ & $E_0$ & 1 & 5 & 1 & 154 & 214 & \texttt{59}\\
+$A_3$ & $E_0$ & 5 & 12 & 1 & 154 & 13 & \texttt{59,6,61,33,63}\\
+$A_3$ & $E_0$ & 5 & 14 & 1 & 154 & 13 & \texttt{59,6,61,35,62}\\
+\thinruler
+$A_4$ & $A_4$ & 4 & 10 & 1 & 155 & 189 & \texttt{59,2,59,45}\\
+$A_4$ & $A_4$ & 8 & 12 & 1 & 155 & 155 & \texttt{43,42,43,45,53,21,53,45}\\
+\thinruler
+\end{tabular*}
+\end{center}
+\clearpage
+\noindent\textbf{Segment witnesses, continued.}\quad
+The symbols $E_j$ denote acceptance at weight $8+j$.
+\begin{center}
+\fontsize{9}{10.5}\selectfont
+\renewcommand{\arraystretch}{1.03}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccrrrrrl@{}}
+\ruler
+From & To & $m$ & $t$ & $c$ & $i$ & $k$ & Witness masks\\
+\thinruler
+$A_4$ & $E_0$ & 8 & 14 & 1 & 155 & 13 & \texttt{43,42,43,45,53,29,33,63}\\
+$A_4$ & $E_0$ & 8 & 16 & 1 & 155 & 13 & \texttt{43,42,43,45,53,29,35,62}\\
+$A_4$ & $E_1$ & 1 & 5 & 1 & 155 & 215 & \texttt{59}\\
+$A_4$ & $E_1$ & 5 & 12 & 1 & 155 & 14 & \texttt{59,6,61,33,63}\\
+$A_4$ & $E_1$ & 5 & 14 & 1 & 155 & 14 & \texttt{59,6,61,35,62}\\
+\thinruler
+$A_5$ & $A_3$ & 6 & 8 & 2 & 156 & 154 & \texttt{43,42,43,45,37,45}\\
+$A_5$ & $A_3$ & 10 & 16 & 2 & 156 & 188 & \texttt{43,58,3,61,37,45,43,42,43,45}\\
+$A_5$ & $A_3$ & 10 & 18 & 2 & 156 & 188 & \texttt{43,58,3,29,53,45,43,42,43,45}\\
+$A_5$ & $A_5$ & 4 & 10 & 1 & 156 & 190 & \texttt{59,2,59,45}\\
+$A_5$ & $A_5$ & 8 & 12 & 1 & 156 & 156 & \texttt{43,42,43,45,53,21,53,45}\\
+$A_5$ & $E_0$ & 3 & 7 & 1 & 156 & 176 & \texttt{43,42,59}\\
+$A_5$ & $E_0$ & 7 & 12 & 1 & 156 & 13 & \texttt{43,42,59,5,61,33,63}\\
+$A_5$ & $E_0$ & 7 & 14 & 1 & 156 & 13 & \texttt{43,42,59,5,61,35,62}\\
+$A_5$ & $E_1$ & 8 & 14 & 1 & 156 & 14 & \texttt{43,42,43,45,53,29,33,63}\\
+$A_5$ & $E_1$ & 8 & 16 & 1 & 156 & 14 & \texttt{43,42,43,45,53,29,35,62}\\
+$A_5$ & $E_2$ & 1 & 5 & 1 & 156 & 216 & \texttt{59}\\
+$A_5$ & $E_2$ & 5 & 12 & 1 & 156 & 15 & \texttt{59,6,61,33,63}\\
+$A_5$ & $E_2$ & 5 & 14 & 1 & 156 & 15 & \texttt{59,6,61,35,62}\\
+\thinruler
+$A_6$ & $A_3$ & 5 & 10 & 6 & 157 & 188 & \texttt{59,2,59,41,45}\\
+$A_6$ & $A_3$ & 9 & 12 & 6 & 157 & 154 & \texttt{43,42,43,45,53,21,53,37,45}\\
+$A_6$ & $A_3$ & 9 & 18 & 4 & 157 & 154 & \texttt{59,2,59,41,47,48,23,53,45}\\
+$A_6$ & $A_3$ & 13 & 20 & 2 & 157 & 188 & \texttt{43,58,3,61,37,53,21,53,45,43,42,43,45}\\
+$A_6$ & $A_4$ & 6 & 8 & 2 & 157 & 155 & \texttt{43,42,43,45,37,45}\\
+$A_6$ & $A_4$ & 10 & 16 & 2 & 157 & 189 & \texttt{43,58,3,61,37,45,43,42,43,45}\\
+$A_6$ & $A_4$ & 10 & 18 & 2 & 157 & 189 & \texttt{43,58,3,29,53,45,43,42,43,45}\\
+$A_6$ & $A_6$ & 4 & 10 & 1 & 157 & 191 & \texttt{59,2,59,45}\\
+$A_6$ & $A_6$ & 8 & 12 & 1 & 157 & 157 & \texttt{43,42,43,45,53,21,53,45}\\
+$A_6$ & $E_0$ & 2 & 3 & 1 & 157 & 13 & \texttt{33,63}\\
+$A_6$ & $E_0$ & 2 & 5 & 3 & 157 & 13 & \texttt{49,31}\\
+$A_6$ & $E_0$ & 2 & 6 & 1 & 157 & 175 & \texttt{43,58}\\
+$A_6$ & $E_0$ & 2 & 7 & 1 & 157 & 13 & \texttt{51,30}\\
+$A_6$ & $E_0$ & 6 & 9 & 1 & 157 & 13 & \texttt{43,42,43,45,33,63}\\
+$A_6$ & $E_0$ & 6 & 10 & 2 & 157 & 163 & \texttt{43,42,43,45,37,61}\\
+$A_6$ & $E_0$ & 6 & 11 & 3 & 157 & 13 & \texttt{43,58,3,61,33,63}\\
+$A_6$ & $E_0$ & 6 & 12 & 5 & 157 & 13 & \texttt{43,58,6,61,33,63}\\
+$A_6$ & $E_0$ & 6 & 13 & 3 & 157 & 236 & \texttt{43,58,3,61,37,55}\\
+$A_6$ & $E_0$ & 6 & 14 & 3 & 157 & 13 & \texttt{43,58,6,61,35,62}\\
+$A_6$ & $E_0$ & 10 & 16 & 1 & 157 & 13 & \texttt{43,42,43,45,37,61,3,62,33,63}\\
+$A_6$ & $E_0$ & 10 & 18 & 3 & 157 & 13 & \texttt{43,58,3,61,37,45,43,46,33,63}\\
+$A_6$ & $E_0$ & 10 & 20 & 5 & 157 & 13 & \texttt{43,58,3,61,37,59,10,59,33,63}\\
+$A_6$ & $E_0$ & 10 & 22 & 2 & 157 & 13 & \texttt{43,58,3,61,37,55,24,47,49,31}\\
+$A_6$ & $E_1$ & 3 & 7 & 1 & 157 & 177 & \texttt{43,42,59}\\
+$A_6$ & $E_1$ & 7 & 12 & 1 & 157 & 14 & \texttt{43,42,59,5,61,33,63}\\
+$A_6$ & $E_1$ & 7 & 14 & 1 & 157 & 14 & \texttt{43,42,59,5,61,35,62}\\
+$A_6$ & $E_2$ & 8 & 14 & 1 & 157 & 15 & \texttt{43,42,43,45,53,29,33,63}\\
+$A_6$ & $E_2$ & 8 & 16 & 1 & 157 & 15 & \texttt{43,42,43,45,53,29,35,62}\\
+$A_6$ & $E_3$ & 1 & 5 & 1 & 157 & 217 & \texttt{59}\\
+$A_6$ & $E_3$ & 5 & 12 & 1 & 157 & 16 & \texttt{59,6,61,33,63}\\
+$A_6$ & $E_3$ & 5 & 14 & 1 & 157 & 16 & \texttt{59,6,61,35,62}\\
+\thinruler
+$B$ & $A_3$ & 6 & 12 & 1 & 243 & 188 & \texttt{53,45,59,2,59,45}\\
+$B$ & $B$ & 4 & 6 & 1 & 243 & 247 & \texttt{53,45,43,42}\\
+$B$ & $E_0$ & 3 & 7 & 1 & 243 & 214 & \texttt{53,45,59}\\
+$B$ & $E_0$ & 7 & 14 & 1 & 243 & 13 & \texttt{53,45,59,6,61,33,63}\\
+$B$ & $E_0$ & 7 & 16 & 1 & 243 & 13 & \texttt{53,45,59,6,61,35,62}\\
+\thinruler
+\end{tabular*}
+\end{center}
+\end{document}

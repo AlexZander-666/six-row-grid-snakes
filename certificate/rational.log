@@ -1,0 +1,11 @@
+j 0 highest denominator power 2 top series at y=1 (u=x^4 coefficients) [(2, 12), (3, 68), (4, 148), (5, 160), (6, 80)]
+j 1 highest denominator power 2 top series at y=1 (u=x^4 coefficients) [(2, 4), (3, 24), (4, 48), (5, 32)]
+j 2 highest denominator power 1 top series at y=1 (u=x^4 coefficients) [(2, 8), (3, 16)]
+j 3 highest denominator power 1 top series at y=1 (u=x^4 coefficients) [(0, 2), (1, 8), (2, 8)]
+j 0 reduced numerator in u at y=1 [(1, 32), (2, 104), (3, 76), (4, -52), (5, -92), (6, -8)] bivariate terms 50
+j 1 reduced numerator in u at y=1 [(0, 1), (1, 2), (2, 23), (3, 6), (4, 17), (5, 24)] bivariate terms 35
+j 2 reduced numerator in u at y=1 [(0, 8), (1, 128), (2, -136), (3, -120)] bivariate terms 22
+j 3 reduced numerator in u at y=1 [(0, 2), (1, 8), (2, 8)] bivariate terms 6
+numerator size 148 degrees 24 46
+nonzero residual rows n=0.. 25 [23, 51, 66, 77, 78, 96, 101, 108, 101, 119, 118, 116, 101, 119, 118, 116, 101, 111, 100, 80, 57, 30, 8, 7, 5, 0]
+PASS: full vector vanishes after last forcing, start row equals cut formula

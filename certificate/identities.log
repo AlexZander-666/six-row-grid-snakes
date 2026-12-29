@@ -1,0 +1,6 @@
+j 0 p_j [0, 32, 104, 76, -52, -92, -8] mod 1-u-u^2: 160 -160
+j 1 p_j [1, 2, 23, 6, 17, 24] mod 1-u-u^2: -20 60
+j 2 p_j [8, 128, -136, -120] mod 1-u-u^2: -8 24
+j 3 p_j [2, 8, 8] mod 1-u-u^2: 10 0
+PASS: all rational identities incl. exceptions
+PASS: explicit totals match 32 terms including all exceptions

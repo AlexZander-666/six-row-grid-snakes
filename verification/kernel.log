@@ -1,0 +1,100 @@
+$ leanchecker --verbose Geometry
+replaying Geometry
+exit 0 elapsed 2.42
+$ leanchecker --verbose Machine
+replaying Machine
+exit 0 elapsed 2.75
+$ leanchecker --verbose GridAudit
+replaying GridAudit
+exit 0 elapsed 2.19
+$ leanchecker --verbose Sparse
+replaying Sparse
+exit 0 elapsed 2.55
+$ leanchecker --verbose Transfer
+replaying Transfer
+exit 0 elapsed 2.47
+$ leanchecker --verbose Band
+replaying Band
+exit 0 elapsed 1.74
+$ leanchecker --verbose Words
+replaying Words
+exit 0 elapsed 2.09
+$ leanchecker --verbose Tables
+replaying Tables
+exit 0 elapsed 1.91
+$ leanchecker --verbose Check
+replaying Check
+exit 0 elapsed 52.39
+$ leanchecker --verbose Assembly
+replaying Assembly
+exit 0 elapsed 2.53
+$ leanchecker --verbose BandData
+replaying BandData
+exit 0 elapsed 6.55
+$ leanchecker --verbose BandMatch
+replaying BandMatch
+exit 0 elapsed 4.02
+$ leanchecker --verbose BandSmall
+replaying BandSmall
+exit 0 elapsed 1.56
+$ leanchecker --verbose BandLists
+replaying BandLists
+exit 0 elapsed 7.74
+$ leanchecker --verbose Vector
+replaying Vector
+exit 0 elapsed 6.09
+$ leanchecker --verbose Count
+replaying Count
+exit 0 elapsed 4.06
+$ leanchecker --verbose BandSix
+replaying BandSix
+exit 0 elapsed 2.09
+$ leanchecker --verbose Bits
+replaying Bits
+exit 0 elapsed 2.37
+$ leanchecker --verbose Growth
+replaying Growth
+exit 0 elapsed 2.29
+$ leanchecker --verbose Specialize
+replaying Specialize
+exit 0 elapsed 2.28
+$ leanchecker --verbose Model
+replaying Model
+exit 0 elapsed 2.68
+$ leanchecker --verbose Columns
+replaying Columns
+exit 0 elapsed 3.43
+$ leanchecker --verbose Connect
+replaying Connect
+exit 0 elapsed 2.33
+$ leanchecker --verbose Result
+replaying Result
+exit 0 elapsed 2.8
+$ leanchecker --verbose Answer
+replaying Answer
+exit 0 elapsed 2.78
+$ leanchecker --verbose Contract
+replaying Contract
+exit 0 elapsed 2.36
+$ leanchecker --verbose Full
+replaying Full
+exit 0 elapsed 2.34
+$ leanchecker --verbose Data
+replaying Data
+exit 0 elapsed 1.96
+$ leanchecker --verbose Trim
+replaying Trim
+exit 0 elapsed 5.89
+$ leanchecker --verbose Sound
+replaying Sound
+exit 0 elapsed 2.19
+$ leanchecker --verbose Refine
+replaying Refine
+exit 0 elapsed 2.16
+$ leanchecker --verbose Rows
+replaying Rows
+exit 0 elapsed 122.23
+$ leanchecker --verbose SixSnakes
+replaying SixSnakes
+exit 0 elapsed 2.67
+REPLAY COMPLETE 33

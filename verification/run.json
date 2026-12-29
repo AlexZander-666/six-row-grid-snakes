@@ -1,0 +1,185 @@
+{
+  "schema": "spark-local-lean-v1",
+  "source_commit": "b4ac902426d5e95da45cc81eb183beb126d83e1d",
+  "source_repo": "AlexZander-666/six-row-grid-snakes",
+  "host": "spark-8f40",
+  "arch": "aarch64",
+  "clean_build": true,
+  "exit_code": 0,
+  "build_log_sha256": "c22cf9fb380d9a97bbb63e3e8b3c3e46497462d7cd6c4c12ba0558d90a8c4390",
+  "kernel_log_sha256": "0f1ce1ccd411e16e62eb469e677ad3abaebed96583eb6ab9eb7c815ec4d8faa2",
+  "kernel_log": "verification/kernel.log",
+  "type_log_sha256": "c6b30e4f540175cbcdc0ba921083fa6b735653ef286c36676d1f1b2c1f4e7eb0",
+  "local_replay_modules": [
+    "Geometry",
+    "Machine",
+    "GridAudit",
+    "Sparse",
+    "Transfer",
+    "Band",
+    "Words",
+    "Tables",
+    "Check",
+    "Assembly",
+    "BandData",
+    "BandMatch",
+    "BandSmall",
+    "BandLists",
+    "Vector",
+    "Count",
+    "BandSix",
+    "Bits",
+    "Growth",
+    "Specialize",
+    "Model",
+    "Columns",
+    "Connect",
+    "Result",
+    "Answer",
+    "Contract",
+    "Full",
+    "Data",
+    "Trim",
+    "Sound",
+    "Refine",
+    "Rows",
+    "SixSnakes"
+  ],
+  "project_module_count": 33,
+  "project_source_sha256": {
+    "Lean/Answer.lean": "dca16a1778263888e3f94910f3e477b135d0c71547e646f8948ce3a6d057ae20",
+    "Lean/Assembly.lean": "a717f32f260c05dd55fb9448ae333be9bd970f6690654ecfea04176b7f6cabcf",
+    "Lean/Band.lean": "7a195ecd5d5d7edebee3e357db155caceb12bfbbe835ee0266b9955ba923ea8f",
+    "Lean/BandData.lean": "83946e44d03127ce4394569dd2ac3660aacf6f3bebdd018d1a7c4290f09e2d79",
+    "Lean/BandLists.lean": "3b1f66549747874f4515f7a225d35f6682ece47618b3227759b4916ed7a9b93d",
+    "Lean/BandMatch.lean": "4aa27a27e89a381b634ed3f361c315496e4f6000b64d20bcde2d1c32da954122",
+    "Lean/BandSix.lean": "218366cede376bb2424fd6ad8b8d31ae982ffb52a370c58b38961f6fff72182a",
+    "Lean/BandSmall.lean": "012b18cfd16c616d2d51e654287a0707bc512ff124998b91d01e02c22ccf3713",
+    "Lean/Bits.lean": "1cad8dec31d11aff0b0f3301152095a3f807eaac0e9b79e054db66f26a0e9301",
+    "Lean/Check.lean": "5f40b1af8f59db95fb6b82713642e7a40045de1a31eeb2ecfcdc9200629fa494",
+    "Lean/Columns.lean": "ae99e9b4fa29c49f97a8d0b0bc75304096571642b095ac52a8844af79d84ed5d",
+    "Lean/Connect.lean": "c72fc68a0fc0bebc6325560cfc7feaa8aaecdfbd6bdf7fe47058f71486c0a7d3",
+    "Lean/Contract.lean": "84df37f974769a9ea323d01b54c819c4c4fb30db88a7c471093706fcf343d010",
+    "Lean/Count.lean": "b3a8f01a1e2eaf4689936f354a0b347cfd68ed1c1f70526f72446c40b4a0e6e1",
+    "Lean/Data.lean": "ac03722b3f136fb8bf064a5a558e216463f33ba353bc5e97a5376837c4139437",
+    "Lean/Full.lean": "dca666ed5e1074b1c12f2bb81d23fd32f112ff6501d6dd8237ed09fc4427955e",
+    "Lean/Geometry.lean": "faf8fa419d072ca003ce97a05aae8c9094ac1f84b7b98bd9aa0c1cae11a5ebff",
+    "Lean/GridAudit.lean": "8e378c3ef9cb5ccedf3ad3d37b0f1570b7fef9f05b2c43ceb8d99560d4173981",
+    "Lean/Growth.lean": "fad3aca7107ea9e999d4f0a6de16cfc35b0253c325bad306862891097b0d98c1",
+    "Lean/Machine.lean": "582adcf937f666e6356221342f89b5094da3163da630585ecb7c87bff61de839",
+    "Lean/Model.lean": "2441745ed7bf4b9d0b375971643eef89269676e04b87a81332905cd2995600a5",
+    "Lean/Refine.lean": "9622ca1d086696d2e74c2aac5e985b51ddf66d6168ba546fdc0cd1f58d818b3b",
+    "Lean/Result.lean": "ad5aae7bd9c4890539b0532c5f4d6a10fee13c2497c033b2777f2a02e4236e8a",
+    "Lean/Rows.lean": "37ee5308201aaff5ba77d7a92c6dd8af3431ec1ce849d8728ba4d2f8c1e72c3f",
+    "Lean/SixSnakes.lean": "68cb09939eb090afac6eb7126fff6d6cf35ab86b16078a018af9b878b30b52fe",
+    "Lean/Sound.lean": "85abbee114b157c731775a7bab2ea8f0f079383b00fda60ddf610f906cb936f5",
+    "Lean/Sparse.lean": "104ea36cfd211fb900948c5f0b9f0a141db27437cc0883b8db166856c56b61b2",
+    "Lean/Specialize.lean": "b88261dca8d3ffb5f9bc639634b4d9829200aaad3942ea4c427466378ba20cb4",
+    "Lean/Tables.lean": "b4e822f899430efe340eede08e6d083f4c04fd8acad46b60feb1cc8274421073",
+    "Lean/Transfer.lean": "f219645e0656945bf41c5c2801843fe50b01889a6bddd389f6caf785fd00bff8",
+    "Lean/Trim.lean": "658c5ef7cde033d41695002ef7901630d8155d91beef358a19e4604c7c54bc1d",
+    "Lean/Vector.lean": "c3e05e0b21fc64be9fbb4c3384106d639a789798651a52eb33d528d7ac1d2fc4",
+    "Lean/Words.lean": "e1ce7769a5d18f79b02c14e5bd48c36f6f01ce1c684bb78708ff42ff7922831f",
+    "Lean/lake-manifest.json": "f3171178ba99434327cb83b4a1dd8340538bd783d49b1ba4a6f70bd52f7887ef",
+    "Lean/lakefile.toml": "b197eb7ac7315c3cceb6290ef127406e2b60e8cbf9a2c27daad77ae915f699c3",
+    "Lean/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "verify.py": "9f06a1fa3930e62889f2881bf5b6612ae6908e593a57e7118ca73116db909770"
+  },
+  "dependency_commits": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  },
+  "external_computational_certificate": {
+    "status": "PASS",
+    "depends_on_external_certificate": false,
+    "reason": "Lean proves simulation for each state and mask, the score inequalities, the polynomial identities and the growth formulas internally. No output of the Python enumerator is assumed."
+  },
+  "claims": [
+    {
+      "claim_id": "six-row-area",
+      "statement_hash": "93b958f3d47fabec2a9a28f3f8547577f4b6c6d4a7fcc890d9ff31a879ad814b",
+      "natural_statement": "For every positive width, a six-row induced grid path attains the stated maximum size and none exceeds it.",
+      "proof_declaration": "Six.area",
+      "canonical_declaration": "Six.Area",
+      "lean_file": "Lean/SixSnakes.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "claim_id": "six-row-distribution",
+      "statement_hash": "ba20f6cb55dfd49f3a8a30558232335dda572323b99891fc39c23569bc9f14f7",
+      "natural_statement": "For every commutative ring and turn weight, the formal width series of maximum cell sets equals the stated two-numerator expression.",
+      "proof_declaration": "Six.distribution",
+      "canonical_declaration": "Six.Distribution",
+      "lean_file": "Lean/SixSnakes.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "claim_id": "six-row-exactCounts",
+      "statement_hash": "a94a4cdd5d15434c81abf1c1270804b8344888f82ca3f9662d9baeb02394ea03",
+      "natural_statement": "For every residue j in {0,1,2,3} and q >= 0, the total at width 4q+j is Growth.total j q, including the small widths.",
+      "proof_declaration": "Six.exactCounts",
+      "canonical_declaration": "Six.Exact",
+      "lean_file": "Lean/SixSnakes.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "claim_id": "six-row-asymptotics",
+      "statement_hash": "f5122ca4b9d6a4ebdb8315841a2cf03f3c301467daae11908bad7d521df51a62",
+      "natural_statement": "In every residue class, the total divided by Growth.poly j q times the q-th power of the golden ratio (both factors in the denominator) tends to Growth.lead j, which is positive.",
+      "proof_declaration": "Six.asymptotics",
+      "canonical_declaration": "Six.Asymptotics",
+      "lean_file": "Lean/SixSnakes.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "claim_id": "six-row-exponential",
+      "statement_hash": "4c68a855deace1e3fe9d4adeed96793c60be7af4f3ba8f8ad739b96f89732a65",
+      "natural_statement": "In each of the four classes the width-th root of the total tends to the positive fourth root of the golden ratio, greater than one.",
+      "proof_declaration": "Six.exponential",
+      "canonical_declaration": "Six.Exponential",
+      "lean_file": "Lean/SixSnakes.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "claim_id": "six-row-complete",
+      "statement_hash": "a5790695ec0946b9c62b719ca4f30a4a749e4e2f3680665cd7aef62e713b40b3",
+      "natural_statement": "On fixed cell sets the maximum is attained at every positive width. Width zero contributes nothing. Every coefficient counts the maximizing sets with the specified turn count exactly once. The integer polynomial series identity, exact residue totals, positive leading constants and all four exponential rates hold together.",
+      "proof_declaration": "Six.complete",
+      "canonical_declaration": "Six.Complete",
+      "lean_file": "Lean/SixSnakes.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "recovery": "Fresh local outputs. The initial driver stopped at Trim with status 143. After checking the inputs and earlier successes in the same checkout, compilation resumed with Trim. Every local module passed kernel replay."
+}

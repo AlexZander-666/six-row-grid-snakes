@@ -1,0 +1,14 @@
+continued (1,1) -> (1,1,1); extra [0, 0] ties (2,3),(2,6) [1] [1]
+h,w 6 1 keys 64 accepted 21 rejected 43 bad keys 0 max 6 turn hist {0: 1}
+examples [(63,)] tied last masks None
+omit max 6 lost 0 max lost example None extra twice 0 first None
+h,w 6 2 keys 4096 accepted 230 rejected 3866 bad keys 0 max 9 turn hist {4: 4, 5: 4}
+examples [(29, 55), (39, 61), (46, 59)] tied last masks (5, (12,), [(7, 2), (56, 2)])
+omit max 9 lost 35 max lost example (8, (33, 63), 2) extra twice 153 first (2, (1, 1), 0)
+h,w 3 6 keys 262144 accepted 1615 rejected 260529 bad keys 0 max 14 turn hist {8: 2}
+examples [(7, 5, 3, 6, 5, 7), (7, 5, 6, 3, 5, 7)] tied last masks (13, (7, 5, 5, 5, 5), [(3, 3), (5, 2), (6, 3)])
+omit max 13 lost 229 max lost example (14, (7, 5, 3, 6, 5, 7), 8) extra twice 1350 first (2, (0, 0, 0, 0, 1, 1), 0)
+h,w 6 3 keys 262144 accepted 1615 rejected 260529 bad keys 0 max 14 turn hist {8: 2}
+examples [(55, 45, 59), (59, 45, 55)] tied last masks (13, (63, 33), [(31, 3), (47, 3), (55, 4), (59, 4), (61, 3), (62, 3)])
+omit max 14 lost 447 max lost example (13, (31, 33, 63), 3) extra twice 1105 first (2, (0, 1, 1), 0)
+PASS: all keyed tests and transpose histograms

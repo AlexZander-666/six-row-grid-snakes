@@ -1,0 +1,3 @@
+3 rows 22 edges 81 max representative width 2 stats {'tested': 176, 'invalid': 109, 'accepted': 67, 'duplicated_by_extra': 40, 'tie_prefixes': 3, 'tie_keys': 7, 'lost_by_omit': 4}
+6 rows 471 edges 4795 max representative width 4 stats {'tested': 30144, 'invalid': 28798, 'accepted': 1346, 'duplicated_by_extra': 981, 'lost_by_omit': 204, 'tie_prefixes': 35, 'tie_keys': 101}
+PASS: profile/label coverage on actual histories

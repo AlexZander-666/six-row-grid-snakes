@@ -1,0 +1,198 @@
+$ lean --version
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+exit 0 elapsed 0.04
+architecture aarch64
+pinned mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+pinned plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+pinned LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+pinned importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+pinned proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+pinned aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+pinned Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+pinned batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+pinned Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+source Geometry faf8fa419d072ca003ce97a05aae8c9094ac1f84b7b98bd9aa0c1cae11a5ebff
+$ lean -j1 -o .lake/build/lib/lean/Geometry.olean Geometry.lean
+'P278.Geometry.local_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Geometry.connected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Geometry.optimal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 elapsed 5.76
+source Machine 582adcf937f666e6356221342f89b5094da3163da630585ecb7c87bff61de839
+$ lean -j1 -o .lake/build/lib/lean/Machine.olean Machine.lean
+'P278.Geometry.machine_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Geometry.board_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Geometry.run_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 elapsed 3.46
+source GridAudit 8e378c3ef9cb5ccedf3ad3d37b0f1570b7fef9f05b2c43ceb8d99560d4173981
+$ lean -j1 -o .lake/build/lib/lean/GridAudit.olean GridAudit.lean
+'P278.Geometry.machine_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Geometry.singleton_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Geometry.empty_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 elapsed 2.97
+source Sparse 104ea36cfd211fb900948c5f0b9f0a141db27437cc0883b8db166856c56b61b2
+$ lean -j1 -o .lake/build/lib/lean/Sparse.olean Sparse.lean
+exit 0 elapsed 1.55
+source Transfer f219645e0656945bf41c5c2801843fe50b01889a6bddd389f6caf785fd00bff8
+$ lean -j1 -o .lake/build/lib/lean/Transfer.olean Transfer.lean
+exit 0 elapsed 1.79
+source Band 7a195ecd5d5d7edebee3e357db155caceb12bfbbe835ee0266b9955ba923ea8f
+$ lean -j1 -o .lake/build/lib/lean/Band.olean Band.lean
+exit 0 elapsed 1.44
+source Words e1ce7769a5d18f79b02c14e5bd48c36f6f01ce1c684bb78708ff42ff7922831f
+$ lean -j1 -o .lake/build/lib/lean/Words.olean Words.lean
+exit 0 elapsed 2.29
+source Tables b4e822f899430efe340eede08e6d083f4c04fd8acad46b60feb1cc8274421073
+$ lean -j1 -o .lake/build/lib/lean/Tables.olean Tables.lean
+exit 0 elapsed 11.08
+source Check 5f40b1af8f59db95fb6b82713642e7a40045de1a31eeb2ecfcdc9200629fa494
+$ lean -j1 -o .lake/build/lib/lean/Check.olean Check.lean
+exit 0 elapsed 69.39
+source Assembly a717f32f260c05dd55fb9448ae333be9bd970f6690654ecfea04176b7f6cabcf
+$ lean -j1 -o .lake/build/lib/lean/Assembly.olean Assembly.lean
+'Strip.band_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 elapsed 2.11
+source BandData 83946e44d03127ce4394569dd2ac3660aacf6f3bebdd018d1a7c4290f09e2d79
+$ lean -j1 -o .lake/build/lib/lean/BandData.olean BandData.lean
+'Band.Six.bounds' depends on axioms: [propext, Quot.sound]
+'Band.Six.absent6' does not depend on any axioms
+exit 0 elapsed 16.04
+source BandMatch 4aa27a27e89a381b634ed3f361c315496e4f6000b64d20bcde2d1c32da954122
+$ lean -j1 -o .lake/build/lib/lean/BandMatch.olean BandMatch.lean
+'Band.Six.alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.Six.area_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.Six.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 elapsed 3.59
+source BandSmall 012b18cfd16c616d2d51e654287a0707bc512ff124998b91d01e02c22ccf3713
+$ lean -j1 -o .lake/build/lib/lean/BandSmall.olean BandSmall.lean
+'Band.Six.transfer_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.Six.exceptional_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 elapsed 0.63
+source BandLists 3b1f66549747874f4515f7a225d35f6682ece47618b3227759b4916ed7a9b93d
+$ lean -j1 -o .lake/build/lib/lean/BandLists.olean BandLists.lean
+'Band.Six.correct2' does not depend on any axioms
+'Band.Six.unique2' does not depend on any axioms
+'Band.Six.correct6' does not depend on any axioms
+'Band.Six.unique6' does not depend on any axioms
+exit 0 elapsed 10.67
+source Vector c3e05e0b21fc64be9fbb4c3384106d639a789798651a52eb33d528d7ac1d2fc4
+$ lean -j1 -o .lake/build/lib/lean/Vector.olean Vector.lean
+exit 0 elapsed 7.55
+source Count b3a8f01a1e2eaf4689936f354a0b347cfd68ed1c1f70526f72446c40b4a0e6e1
+$ lean -j1 -o .lake/build/lib/lean/Count.olean Count.lean
+'Band.Six.at_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.Six.no_duplicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 elapsed 5.25
+source BandSix 218366cede376bb2424fd6ad8b8d31ae982ffb52a370c58b38961f6fff72182a
+$ lean -j1 -o .lake/build/lib/lean/BandSix.olean BandSix.lean
+'Band.Six.exceptions_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.Six.exceptions_nodup' depends on axioms: [propext]
+'Band.Six.ordinary' depends on axioms: [propext, Quot.sound]
+'Band.Six.attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.Six.exact_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.Six.maximum_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 elapsed 1.74
+source Bits 1cad8dec31d11aff0b0f3301152095a3f807eaac0e9b79e054db66f26a0e9301
+$ lean -j1 -o .lake/build/lib/lean/Bits.olean Bits.lean
+exit 0 elapsed 2.1
+source Growth fad3aca7107ea9e999d4f0a6de16cfc35b0253c325bad306862891097b0d98c1
+$ lean -j1 -o .lake/build/lib/lean/Growth.olean Growth.lean
+exit 0 elapsed 3.25
+source Specialize b88261dca8d3ffb5f9bc639634b4d9829200aaad3942ea4c427466378ba20cb4
+$ lean -j1 -o .lake/build/lib/lean/Specialize.olean Specialize.lean
+exit 0 elapsed 3.16
+source Model 2441745ed7bf4b9d0b375971643eef89269676e04b87a81332905cd2995600a5
+$ lean -j1 -o .lake/build/lib/lean/Model.olean Model.lean
+exit 0 elapsed 3.88
+source Columns ae99e9b4fa29c49f97a8d0b0bc75304096571642b095ac52a8844af79d84ed5d
+$ lean -j1 -o .lake/build/lib/lean/Columns.olean Columns.lean
+'P278.Join.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Join.pack_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Join.pack_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Join.run_range' depends on axioms: [propext, Quot.sound]
+exit 0 elapsed 2.36
+source Connect c72fc68a0fc0bebc6325560cfc7feaa8aaecdfbd6bdf7fe47058f71486c0a7d3
+$ lean -j1 -o .lake/build/lib/lean/Connect.olean Connect.lean
+'P278.Join.pack_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Join.sum_items' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Join.board_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 elapsed 2.15
+source Result ad5aae7bd9c4890539b0532c5f4d6a10fee13c2497c033b2777f2a02e4236e8a
+$ lean -j1 -o .lake/build/lib/lean/Result.olean Result.lean
+'P278.Join.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Join.zero_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Join.generating_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Join.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Join.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Join.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Join.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 elapsed 2.56
+source Answer dca16a1778263888e3f94910f3e477b135d0c71547e646f8948ce3a6d057ae20
+$ lean -j1 -o .lake/build/lib/lean/Answer.olean Answer.lean
+'P278.Join.turn_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P278.Join.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Join.answer (H : TableSimulation) : Answer
+exit 0 elapsed 1.78
+source Contract 84df37f974769a9ea323d01b54c819c4c4fb30db88a7c471093706fcf343d010
+$ lean -j1 -o .lake/build/lib/lean/Contract.olean Contract.lean
+exit 0 elapsed 1.83
+source Full dca666ed5e1074b1c12f2bb81d23fd32f112ff6501d6dd8237ed09fc4427955e
+$ lean -j1 -o .lake/build/lib/lean/Full.olean Full.lean
+exit 0 elapsed 1.21
+source Data ac03722b3f136fb8bf064a5a558e216463f33ba353bc5e97a5376837c4139437
+$ lean -j1 -o .lake/build/lib/lean/Data.olean Data.lean
+exit 0 elapsed 9.53
+source Trim 658c5ef7cde033d41695002ef7901630d8155d91beef358a19e4604c7c54bc1d
+$ lean -j1 -o .lake/build/lib/lean/Trim.olean Trim.lean
+
+[Driver interrupted, exit 143. Checked successful outputs and source hashes in this same clean tree. Restarting at Trim.]
+retained Geometry faf8fa419d072ca003ce97a05aae8c9094ac1f84b7b98bd9aa0c1cae11a5ebff
+retained Machine 582adcf937f666e6356221342f89b5094da3163da630585ecb7c87bff61de839
+retained GridAudit 8e378c3ef9cb5ccedf3ad3d37b0f1570b7fef9f05b2c43ceb8d99560d4173981
+retained Sparse 104ea36cfd211fb900948c5f0b9f0a141db27437cc0883b8db166856c56b61b2
+retained Transfer f219645e0656945bf41c5c2801843fe50b01889a6bddd389f6caf785fd00bff8
+retained Band 7a195ecd5d5d7edebee3e357db155caceb12bfbbe835ee0266b9955ba923ea8f
+retained Words e1ce7769a5d18f79b02c14e5bd48c36f6f01ce1c684bb78708ff42ff7922831f
+retained Tables b4e822f899430efe340eede08e6d083f4c04fd8acad46b60feb1cc8274421073
+retained Check 5f40b1af8f59db95fb6b82713642e7a40045de1a31eeb2ecfcdc9200629fa494
+retained Assembly a717f32f260c05dd55fb9448ae333be9bd970f6690654ecfea04176b7f6cabcf
+retained BandData 83946e44d03127ce4394569dd2ac3660aacf6f3bebdd018d1a7c4290f09e2d79
+retained BandMatch 4aa27a27e89a381b634ed3f361c315496e4f6000b64d20bcde2d1c32da954122
+retained BandSmall 012b18cfd16c616d2d51e654287a0707bc512ff124998b91d01e02c22ccf3713
+retained BandLists 3b1f66549747874f4515f7a225d35f6682ece47618b3227759b4916ed7a9b93d
+retained Vector c3e05e0b21fc64be9fbb4c3384106d639a789798651a52eb33d528d7ac1d2fc4
+retained Count b3a8f01a1e2eaf4689936f354a0b347cfd68ed1c1f70526f72446c40b4a0e6e1
+retained BandSix 218366cede376bb2424fd6ad8b8d31ae982ffb52a370c58b38961f6fff72182a
+retained Bits 1cad8dec31d11aff0b0f3301152095a3f807eaac0e9b79e054db66f26a0e9301
+retained Growth fad3aca7107ea9e999d4f0a6de16cfc35b0253c325bad306862891097b0d98c1
+retained Specialize b88261dca8d3ffb5f9bc639634b4d9829200aaad3942ea4c427466378ba20cb4
+retained Model 2441745ed7bf4b9d0b375971643eef89269676e04b87a81332905cd2995600a5
+retained Columns ae99e9b4fa29c49f97a8d0b0bc75304096571642b095ac52a8844af79d84ed5d
+retained Connect c72fc68a0fc0bebc6325560cfc7feaa8aaecdfbd6bdf7fe47058f71486c0a7d3
+retained Result ad5aae7bd9c4890539b0532c5f4d6a10fee13c2497c033b2777f2a02e4236e8a
+retained Answer dca16a1778263888e3f94910f3e477b135d0c71547e646f8948ce3a6d057ae20
+retained Contract 84df37f974769a9ea323d01b54c819c4c4fb30db88a7c471093706fcf343d010
+retained Full dca666ed5e1074b1c12f2bb81d23fd32f112ff6501d6dd8237ed09fc4427955e
+retained Data ac03722b3f136fb8bf064a5a558e216463f33ba353bc5e97a5376837c4139437
+source Trim 658c5ef7cde033d41695002ef7901630d8155d91beef358a19e4604c7c54bc1d
+$ lean -j1 -o .lake/build/lib/lean/Trim.olean Trim.lean
+exit 0 elapsed 6.58
+source Sound 85abbee114b157c731775a7bab2ea8f0f079383b00fda60ddf610f906cb936f5
+$ lean -j1 -o .lake/build/lib/lean/Sound.olean Sound.lean
+exit 0 elapsed 1.76
+source Refine 9622ca1d086696d2e74c2aac5e985b51ddf66d6168ba546fdc0cd1f58d818b3b
+$ lean -j1 -o .lake/build/lib/lean/Refine.olean Refine.lean
+exit 0 elapsed 1.82
+source Rows 37ee5308201aaff5ba77d7a92c6dd8af3431ec1ce849d8728ba4d2f8c1e72c3f
+$ lean -j1 -o .lake/build/lib/lean/Rows.olean Rows.lean
+'P278.Bridge.rows' depends on axioms: [propext]
+exit 0 elapsed 159.39
+source SixSnakes 68cb09939eb090afac6eb7126fff6d6cf35ab86b16078a018af9b878b30b52fe
+$ lean -j1 -o .lake/build/lib/lean/SixSnakes.olean SixSnakes.lean
+'Six.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.exactCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 elapsed 1.52
+BUILD COMPLETE 33

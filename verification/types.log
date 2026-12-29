@@ -1,0 +1,1220 @@
+P278.Join.turn_coefficient : ∀ (n t : ℕ),
+  ((PowerSeries.coeff n) P278.Join.F).coeff t = ↑(Fintype.card { S // t = P278.Geometry.Turns ↑S })
+'P278.Join.turn_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Join.answer : P278.Join.TableSimulation → P278.Join.Answer
+'P278.Join.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.all_rows : ∀ (i : ℕ), Strip.eqn i
+'Strip.all_rows' depends on axioms: [propext, Quot.sound]
+@Strip.baseval : ∀ {R : Type} [inst : CommRing R] (y : R) (i : ℕ),
+  Strip.ev PowerSeries.X (PowerSeries.C y) (Strip.boundary i) = PowerSeries.C (Strip.fee y (Strip.terminal i))
+'Strip.baseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.certified : ∀ {R : Type} [inst : CommRing R] (y : R) (i : ℕ),
+  Strip.ev PowerSeries.X (PowerSeries.C y) (Strip.cert i) =
+    Strip.ev PowerSeries.X (PowerSeries.C y) Strip.D ^ 2 * Strip.series y Strip.edges Strip.terminal i
+'Strip.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.denom : ∀ {R : Type} [inst : CommRing R] (y : R),
+  Strip.ev PowerSeries.X (PowerSeries.C y) Strip.D =
+    1 - PowerSeries.X ^ 4 * PowerSeries.C y ^ 10 - PowerSeries.X ^ 8 * PowerSeries.C y ^ 12
+'Strip.denom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.band_formula : ∀ {R : Type} [inst : CommRing R] (y : R),
+  (1 - PowerSeries.X ^ 4 * PowerSeries.C y ^ 10 - PowerSeries.X ^ 8 * PowerSeries.C y ^ 12) ^ 2 *
+      (Strip.ev PowerSeries.X (PowerSeries.C y) Strip.corr + Strip.series y Strip.edges Strip.terminal 0) =
+    Strip.ev PowerSeries.X (PowerSeries.C y) Strip.P0 + Strip.ev PowerSeries.X (PowerSeries.C y) Strip.P1 +
+      (1 - PowerSeries.X ^ 4 * PowerSeries.C y ^ 10 - PowerSeries.X ^ 8 * PowerSeries.C y ^ 12) *
+        (Strip.ev PowerSeries.X (PowerSeries.C y) Strip.P2 + Strip.ev PowerSeries.X (PowerSeries.C y) Strip.P3)
+'Strip.band_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.score_nil : Band.score [] = 0
+'Band.score_nil' does not depend on any axioms
+Band.score_cons : ∀ (m : ℕ) (w : List ℕ), Band.score (m :: w) = Band.weight m + Band.score w
+'Band.score_cons' depends on axioms: [propext, Quot.sound]
+Band.score_mod : ∀ (w : List ℕ), Band.score w % 4 = ↑w.length % 4
+'Band.score_mod' depends on axioms: [propext, Quot.sound]
+@Band.Walk.join : ∀ {g : Band.Graph} {i j t k : ℕ} {w v : List ℕ},
+  Band.Walk g i w j t → Band.Run g j v k → Band.Run g i (w ++ v) (t + k)
+'Band.Walk.join' does not depend on any axioms
+@Band.Walk.bounds : ∀ {g : Band.Graph} {i j t : ℕ} {w : List ℕ} {p : Band.Pot},
+  Band.Local g p →
+    Band.Walk g i w j t → i < g.size → j < g.size ∧ p.u i + Band.score w ≤ p.u j ∧ Band.score w + p.v j ≤ p.v i
+'Band.Walk.bounds' depends on axioms: [propext, Quot.sound]
+@Band.Walk.no_positive_cycle : ∀ {g : Band.Graph} {i t : ℕ} {w : List ℕ} {p : Band.Pot},
+  Band.Local g p → Band.Walk g i w i t → i < g.size → Band.score w ≤ 0
+'Band.Walk.no_positive_cycle' depends on axioms: [propext, Quot.sound]
+@Band.Run.bound : ∀ {g : Band.Graph} {i t : ℕ} {w : List ℕ} {p : Band.Pot},
+  Band.Local g p → Band.Run g i w t → i < g.size → Band.score w ≤ p.v i
+'Band.Run.bound' depends on axioms: [propext, Quot.sound]
+@Band.cut_bound : ∀ {g : Band.Graph} {j t k : ℕ} {w v : List ℕ} {p : Band.Pot},
+  Band.Local g p →
+    Band.Walk g 0 w j t → Band.Run g j v k → ∀ d ≤ Band.score (w ++ v), d - p.v j ≤ Band.score w ∧ Band.score w ≤ p.u j
+'Band.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Band.InBand.four : ∀ {g : Band.Graph} {i : ℕ} {p : Band.Pot},
+  Band.Local g p → i < g.size → ∀ {z : ℤ}, Band.InBand p i z → ∃ d, z = p.u i - ↑↑d
+'Band.InBand.four' depends on axioms: [propext, Quot.sound]
+@Band.Run.lift : ∀ {g : Band.Graph} {i t : ℕ} {w : List ℕ} {p : Band.Pot},
+  Band.Local g p → Band.Run g i w t → i < g.size → ∀ {z : ℤ}, z ≤ p.u i → 8 ≤ z + Band.score w → Band.Lift g p i z w t
+'Band.Run.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Band.Lift.erase : ∀ {g : Band.Graph} {i t : ℕ} {w : List ℕ} {p : Band.Pot} {z : ℤ},
+  Band.Lift g p i z w t → Band.Run g i w t ∧ 8 ≤ z + Band.score w ∧ z + Band.score w ≤ 11
+'Band.Lift.erase' depends on axioms: [propext, Quot.sound]
+@Band.lift_iff : ∀ {g : Band.Graph} {t : ℕ} {w : List ℕ} {p : Band.Pot},
+  Band.Local g p → (Band.Lift g p 0 0 w t ↔ Band.Run g 0 w t ∧ 8 ≤ Band.score w)
+'Band.lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Band.local_of_check : ∀ {g : Band.Graph} {p : Band.Pot},
+  0 < g.size → p.u 0 = 0 → (List.range g.size).all (Band.goodRow g p) = true → Band.Local g p
+'Band.local_of_check' depends on axioms: [propext, Quot.sound]
+@Band.Run.possible_true : ∀ {g : Band.Graph} {i t : ℕ} {w : List ℕ},
+  Band.Run g i w t → Band.possible g w.length i = true
+'Band.Run.possible_true' depends on axioms: [propext, Quot.sound]
+@Band.Match.forward : ∀ {g : Band.Graph} {j t : ℕ} {w : List ℕ} {p : Band.Pot} {a : Band.Graph} {q : ℕ → ℕ × ℤ},
+  Band.Match g p a q → Band.Run a j w t → j < a.size → Band.Lift g p (q j).1 (q j).2 w t
+'Band.Match.forward' does not depend on any axioms
+@Band.Lift.guard : ∀ {g : Band.Graph} {i t : ℕ} {w : List ℕ} {p : Band.Pot} {z : ℤ},
+  Band.Lift g p i z w t → Band.InBand p i z
+'Band.Lift.guard' does not depend on any axioms
+@Band.Match.reverse : ∀ {g : Band.Graph} {i j t : ℕ} {w : List ℕ} {p : Band.Pot} {a : Band.Graph} {q : ℕ → ℕ × ℤ},
+  Band.Match g p a q → ∀ {z : ℤ}, Band.Lift g p i z w t → j < a.size → q j = (i, z) → Band.Run a j w t
+'Band.Match.reverse' depends on axioms: [propext]
+@Band.Match.high : ∀ {g : Band.Graph} {t : ℕ} {w : List ℕ} {p : Band.Pot} {a : Band.Graph} {q : ℕ → ℕ × ℤ},
+  Band.Match g p a q → Band.Local g p → (Band.Run a 0 w t ↔ Band.Run g 0 w t ∧ 8 ≤ Band.score w)
+'Band.Match.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Band.Match.cap : ∀ {g : Band.Graph} {t : ℕ} {w : List ℕ} {p : Band.Pot} {a : Band.Graph} {q : ℕ → ℕ × ℤ},
+  Band.Match g p a q →
+    Band.Local g p →
+      Band.possible a 2 0 = false → Band.possible a 6 0 = false → Band.Run g 0 w t → Band.score w ≤ Band.target w.length
+'Band.Match.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Band.Match.exact : ∀ {g : Band.Graph} {t : ℕ} {w : List ℕ} {p : Band.Pot} {a : Band.Graph} {q : ℕ → ℕ × ℤ},
+  Band.Match g p a q →
+    Band.Local g p →
+      Band.possible a 2 0 = false →
+        Band.possible a 6 0 = false →
+          (Band.Run g 0 w t ∧ Band.score w = Band.target w.length ↔
+            Band.Run a 0 w t ∨ (w.length = 2 ∨ w.length = 6) ∧ Band.Run g 0 w t ∧ Band.score w = 6)
+'Band.Match.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.Six.bounds : Band.Local Band.Six.core Band.Six.pot
+'Band.Six.bounds' depends on axioms: [propext, Quot.sound]
+Band.Six.absent2 : Band.possible Band.Six.strip 2 0 = false
+'Band.Six.absent2' does not depend on any axioms
+Band.Six.absent6 : Band.possible Band.Six.strip 6 0 = false
+'Band.Six.absent6' does not depend on any axioms
+Band.Six.correct2 : Band.Six.exceptions 2 = Band.Six.winners2
+'Band.Six.correct2' does not depend on any axioms
+Band.Six.unique2 : Band.Six.winners2.Nodup
+'Band.Six.unique2' does not depend on any axioms
+Band.Six.correct6 : Band.Six.exceptions 6 = Band.Six.winners6
+'Band.Six.correct6' does not depend on any axioms
+Band.Six.unique6 : Band.Six.winners6.Nodup
+'Band.Six.unique6' does not depend on any axioms
+Band.retained_iff : ∀ (p : Band.Pot) (z : ℤ) (e : Band.Edge),
+  Band.retained p z e = true ↔ Band.InBand p e.dst (z + Band.weight e.mask)
+'Band.retained_iff' depends on axioms: [propext]
+@Band.match_of_aligned : ∀ {g : Band.Graph} {p : Band.Pot} {a : Band.Graph} {q : ℕ → ℕ × ℤ},
+  0 < a.size → q 0 = (0, 0) → (List.range a.size).all (Band.aligned g p a q) = true → Band.Match g p a q
+'Band.match_of_aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.Six.alignment : Band.Match Band.Six.core Band.Six.pot Band.Six.strip Band.Six.pair
+'Band.Six.alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Band.Six.area_cap : ∀ {w : List ℕ} {t : ℕ}, Band.Run Band.Six.core 0 w t → Band.score w ≤ Band.target w.length
+'Band.Six.area_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Band.Six.transfer : ∀ {w : List ℕ} {t : ℕ},
+  Band.Run Band.Six.core 0 w t ∧ Band.score w = Band.target w.length ↔
+    Band.Run Band.Six.strip 0 w t ∨ (w.length = 2 ∨ w.length = 6) ∧ Band.Run Band.Six.core 0 w t ∧ Band.score w = 6
+'Band.Six.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.Six.exceptions_nodup : ∀ (n : ℕ), (Band.Six.exceptions n).Nodup
+'Band.Six.exceptions_nodup' depends on axioms: [propext]
+Band.Six.exceptions_count : ∀ (n t : ℕ),
+  List.countP (fun x => x.2 == t) (Band.Six.exceptions n) = Band.Six.correction n t
+'Band.Six.exceptions_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Band.Six.leads_sound : ∀ {f : ℕ → Bool} {i : ℕ} {w : List ℕ},
+  Band.Six.leads f i w = true → ∃ j t, Band.Walk Band.Six.strip i w j t ∧ f j = true
+'Band.Six.leads_sound' depends on axioms: [propext, Quot.sound]
+@Band.Six.prepend : ∀ {i j n : ℕ} {w : List ℕ},
+  Band.Six.leads (fun x => x == j) i w = true → Band.Six.Has j n → Band.Six.Has i (w.length + n)
+'Band.Six.prepend' depends on axioms: [propext, Quot.sound]
+@Band.Six.final_run : ∀ {i : ℕ} {w : List ℕ}, Band.Six.leads Band.Six.final i w = true → Band.Six.Has i w.length
+'Band.Six.final_run' depends on axioms: [propext, Quot.sound]
+@Band.Six.pairs : ∀ {a b : ℕ},
+  Band.Six.paired a b = true → ∀ (k : ℕ), Band.Six.Has a (4 * k + 1) ∧ Band.Six.Has b (4 * k + 1)
+'Band.Six.pairs' depends on axioms: [propext, Quot.sound]
+Band.Six.ordinary : ∀ (n : ℕ), 0 < n → n ≠ 2 → n ≠ 6 → Band.Six.Has 0 n
+'Band.Six.ordinary' depends on axioms: [propext, Quot.sound]
+Band.Six.attainment : ∀ (n : ℕ),
+  0 < n → ∃ w t, w.length = n ∧ Band.Run Band.Six.core 0 w t ∧ Band.score w = Band.target n
+'Band.Six.attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.Six.maximumArea_adjust : ∀ (n : ℕ), 0 < n → 4 * ↑(Band.Six.maximumArea n) - 15 * ↑n = Band.target n
+'Band.Six.maximumArea_adjust' depends on axioms: [propext, Quot.sound]
+@Band.Six.optimal_iff : ∀ {n : ℕ},
+  0 < n →
+    ∀ {w : List ℕ} {t : ℕ},
+      w.length = n →
+        Band.Run Band.Six.core 0 w t →
+          ((∀ (v : List ℕ) (k : ℕ), v.length = n → Band.Run Band.Six.core 0 v k → Band.area v ≤ Band.area w) ↔
+            Band.score w = Band.target n)
+'Band.Six.optimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Band.Six.maximum_transfer : ∀ {n : ℕ},
+  0 < n →
+    ∀ {w : List ℕ} {t : ℕ},
+      (w.length = n ∧
+          Band.Run Band.Six.core 0 w t ∧
+            ∀ (v : List ℕ) (k : ℕ), v.length = n → Band.Run Band.Six.core 0 v k → Band.area v ≤ Band.area w) ↔
+        w.length = n ∧ Band.Run Band.Six.strip 0 w t ∨ (w, t) ∈ Band.Six.exceptions n
+'Band.Six.maximum_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.Six.exact_area : ∀ (n : ℕ),
+  0 < n →
+    (∃ w t, w.length = n ∧ Band.Run Band.Six.core 0 w t ∧ Band.area w = Band.Six.maximumArea n) ∧
+      ∀ (w : List ℕ) (t : ℕ), w.length = n → Band.Run Band.Six.core 0 w t → Band.area w ≤ Band.Six.maximumArea n
+'Band.Six.exact_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Band.mem_small : ∀ {g : Band.Graph} {p : Band.Pot},
+  Band.Local g p →
+    ∀ {i n t : ℕ} {w : List ℕ} {z : ℤ},
+      i < g.size → ((w, t) ∈ Band.small g p n i z ↔ w.length = n ∧ Band.Run g i w t ∧ z + Band.score w = 6)
+'Band.mem_small' depends on axioms: [propext, Quot.sound]
+@Band.Six.mem_exceptions : ∀ {w : List ℕ} {n t : ℕ},
+  (w, t) ∈ Band.Six.exceptions n ↔ w.length = n ∧ (n = 2 ∨ n = 6) ∧ Band.Run Band.Six.core 0 w t ∧ Band.score w = 6
+'Band.Six.mem_exceptions' depends on axioms: [propext, Quot.sound]
+@Band.Six.transfer_list : ∀ {w : List ℕ} {n t : ℕ},
+  w.length = n ∧ Band.Run Band.Six.core 0 w t ∧ Band.score w = Band.target w.length ↔
+    w.length = n ∧ Band.Run Band.Six.strip 0 w t ∨ (w, t) ∈ Band.Six.exceptions n
+'Band.Six.transfer_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Band.Six.exceptional_disjoint : ∀ {w : List ℕ} {n t : ℕ},
+  (w, t) ∈ Band.Six.exceptions n → ¬Band.Run Band.Six.strip 0 w t
+'Band.Six.exceptional_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strip.check0 : Strip.good 0 = true
+'Strip.check0' depends on axioms: [propext]
+Strip.check1 : (List.range 251).all Strip.good = true
+'Strip.check1' depends on axioms: [propext]
+Strip.numerator : Strip.plus (Strip.mul Strip.corr (Strip.mul Strip.D Strip.D)) (Strip.cert 0) =
+  Strip.plus (Strip.plus Strip.P0 Strip.P1) (Strip.mul Strip.D (Strip.plus Strip.P2 Strip.P3))
+'Strip.numerator' depends on axioms: [propext]
+P278.Join.pop_eq : ∀ m < 64, Band.pop m = Finset.card (P278.Join.rows m)
+'P278.Join.pop_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Join.pack_length : ∀ {n : ℕ} (w : P278.Geometry.Word n), (P278.Join.pack w).length = n
+'P278.Join.pack_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Join.pack_range : ∀ {n : ℕ} (w : P278.Geometry.Word n), ∀ m ∈ P278.Join.pack w, m < 64
+'P278.Join.pack_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Join.unpack_pack : ∀ {n : ℕ} (w : P278.Geometry.Word n), List.map P278.Join.rows (P278.Join.pack w) = List.ofFn w
+'P278.Join.unpack_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Join.pack_injective : ∀ {n : ℕ}, Function.Injective P278.Join.pack
+'P278.Join.pack_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Join.pack_exists : ∀ {n : ℕ} (w : List ℕ), w.length = n → (∀ m ∈ w, m < 64) → ∃ u, P278.Join.pack u = w
+'P278.Join.pack_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Join.pack_area : ∀ {n : ℕ} (w : P278.Geometry.Word n), Band.area (P278.Join.pack w) = P278.Geometry.weight w
+'P278.Join.pack_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Join.run_range : ∀ {i t : ℕ} {w : List ℕ}, Band.Run Band.Six.core i w t → i < Band.Six.core.size → ∀ m ∈ w, m < 64
+'P278.Join.run_range' depends on axioms: [propext, Quot.sound]
+@P278.Join.pack_run : ∀ {n : ℕ},
+  P278.Join.TableSimulation →
+    ∀ (u : P278.Geometry.Word n) (t : ℕ),
+      Band.Run Band.Six.core 0 (P278.Join.pack u) t ↔ P278.Geometry.Accepts u ∧ P278.Geometry.charge u = t
+'P278.Join.pack_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Join.run_nonempty : ∀ {w : List ℕ} {t : ℕ}, Band.Run Band.Six.core 0 w t → 0 < w.length
+'P278.Join.run_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Join.winning_iff : ∀ {n : ℕ},
+  P278.Join.TableSimulation →
+    ∀ (u : P278.Geometry.Word n) (t : ℕ),
+      (P278.Join.pack u, t) ∈ Band.Six.enumerated n ↔ P278.Geometry.Winning u ∧ P278.Geometry.charge u = t
+'P278.Join.winning_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Join.sum_items : P278.Join.TableSimulation →
+  ∀ {A : Type} [inst : AddCommMonoid A] (f : ℕ → A) (n : ℕ),
+    ∑ S, f (P278.Geometry.Turns ↑S) = ∑ x ∈ (Band.Six.enumerated n).toFinset, f x.2
+'P278.Join.sum_items' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Join.board_area : P278.Join.TableSimulation →
+  ∀ (n : ℕ),
+    0 < n →
+      (∃ S, P278.Geometry.IsSnake S ∧ Finset.card S = Band.Six.maximumArea n) ∧
+        ∀ (S : P278.Geometry.Board n), P278.Geometry.IsSnake S → Finset.card S ≤ Band.Six.maximumArea n
+'P278.Join.board_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.Six.corrections : Strip.plus (Band.Six.fixed 2 Band.Six.winners2)
+    (Strip.plus (Band.Six.fixed 6 Band.Six.winners6) []) =
+  Strip.corr
+'Band.Six.corrections' does not depend on any axioms
+Band.Six.enumerated_iff : ∀ (w : List ℕ) (n t : ℕ),
+  (w, t) ∈ Band.Six.enumerated n ↔ w.length = n ∧ Band.Run Band.Six.core 0 w t ∧ Band.score w = Band.target n
+'Band.Six.enumerated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.Six.no_duplicates : ∀ (n : ℕ), (List.map Prod.fst (Band.Six.enumerated n)).Nodup
+'Band.Six.no_duplicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Band.Six.fixed_ev : ∀ {R : Type} [inst : CommRing R] (y : R) (n : ℕ) (w : List Band.Item),
+  Strip.ev PowerSeries.X (PowerSeries.C y) (Band.Six.fixed n w) = PowerSeries.X ^ n * PowerSeries.C (Band.value y w)
+'Band.Six.fixed_ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Band.Six.exceptional_coeff : ∀ {R : Type} [inst : CommRing R] (y : R) (n : ℕ),
+  (PowerSeries.coeff n) (Strip.ev PowerSeries.X (PowerSeries.C y) Strip.corr) = Band.value y (Band.Six.exceptions n)
+'Band.Six.exceptional_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Band.Six.at_count : ∀ {R : Type} [inst : CommRing R] (y : R) (n : ℕ),
+  (PowerSeries.coeff n)
+      (Strip.ev PowerSeries.X (PowerSeries.C y) Strip.corr + Strip.series y Strip.edges Strip.terminal 0) =
+    ∑ p ∈ (Band.Six.enumerated n).toFinset, y ^ p.2
+'Band.Six.at_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.mem_column : ∀ {n : ℕ} (S : P278.Geometry.Board n) (c : Fin n) (r : P278.Geometry.Row),
+  r ∈ (P278.Geometry.columns n) S c ↔ (c, r) ∈ S
+'P278.Geometry.mem_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.area_columns : ∀ {n : ℕ} (S : P278.Geometry.Board n),
+  Finset.card S = ∑ c, Finset.card ((P278.Geometry.columns n) S c)
+'P278.Geometry.area_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.vertical_eq : ∀ {n : ℕ} (S : P278.Geometry.Board n) (c : Fin n) (r : P278.Geometry.Row),
+  (c, r) ∈ S → P278.Geometry.vdeg S (c, r) = P278.Geometry.vertical ((P278.Geometry.columns n) S c) r
+'P278.Geometry.vertical_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.one_side : ∀ {α : Type} [inst : Fintype α] (p : α → Prop) [inst_1 : DecidablePred p],
+  (∀ (x y : α), p x → p y → x = y) → (Finset.filter p Finset.univ).card = if ∃ x, p x then 1 else 0
+'P278.Geometry.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.horizontal_eq : ∀ {n : ℕ} (S : P278.Geometry.Board n) (c : Fin n) (r : P278.Geometry.Row),
+  (c, r) ∈ S →
+    P278.Geometry.hdeg S (c, r) =
+      P278.Geometry.horizontal (P278.Geometry.left ((P278.Geometry.columns n) S) c)
+        (P278.Geometry.right ((P278.Geometry.columns n) S) c) r
+'P278.Geometry.horizontal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.turns_columns : ∀ {n : ℕ} (S : P278.Geometry.Board n),
+  P278.Geometry.Turns S =
+    ∑ c,
+      P278.Geometry.tau (P278.Geometry.left ((P278.Geometry.columns n) S) c) ((P278.Geometry.columns n) S c)
+        (P278.Geometry.right ((P278.Geometry.columns n) S) c)
+'P278.Geometry.turns_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.first_left : ∀ {n : ℕ} (w : P278.Geometry.Word n) (c : Fin n), ↑c = 0 → P278.Geometry.left w c = ∅
+'P278.Geometry.first_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.last_right : ∀ {n : ℕ} (w : P278.Geometry.Word n) (c : Fin n), ↑c + 1 = n → P278.Geometry.right w c = ∅
+'P278.Geometry.last_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.tau_single : ∀ (a : P278.Geometry.Mask), P278.Geometry.tau ∅ a ∅ = 0
+'P278.Geometry.tau_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.turns_width_one : ∀ (S : P278.Geometry.Board 1), P278.Geometry.Turns S = 0
+'P278.Geometry.turns_width_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.reach_merge : ∀ {α : Type} (G : SimpleGraph α) (u v x y : α),
+  u ≠ v → ((G ⊔ SimpleGraph.edge u v).Reachable x y ↔ P278.Geometry.merge G.Reachable u v x y)
+'P278.Geometry.reach_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.cycle_test : ∀ {α : Type} (G : SimpleGraph α) (u v : α),
+  u ≠ v → ¬G.Adj u v → ((G ⊔ SimpleGraph.edge u v).IsAcyclic ↔ G.IsAcyclic ∧ ¬G.Reachable u v)
+'P278.Geometry.cycle_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.scan_correct : ∀ {α : Type} (K : α → Prop) (es : List (α × α)) (G : SimpleGraph α)
+  (R : P278.Geometry.Rel α),
+  P278.Geometry.Agree K R G.Reachable →
+    (∀ e ∈ es, K e.1 ∧ K e.2) →
+      (∀ e ∈ es, e.1 ≠ e.2 ∧ ¬G.Adj e.1 e.2) →
+        es.Nodup →
+          (∀ e ∈ es, (e.2, e.1) ∉ es) →
+            P278.Geometry.Agree K (P278.Geometry.joinAll R es) (P278.Geometry.addAll G es).Reachable ∧
+              ((P278.Geometry.addAll G es).IsAcyclic ↔ G.IsAcyclic ∧ P278.Geometry.avoids R es)
+'P278.Geometry.scan_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.addAll_adj : ∀ {α : Type} (G : SimpleGraph α) (es : List (α × α)) (x y : α),
+  (P278.Geometry.addAll G es).Adj x y ↔ G.Adj x y ∨ ((x, y) ∈ es ∨ (y, x) ∈ es) ∧ x ≠ y
+'P278.Geometry.addAll_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.before_adj : ∀ {n : ℕ} (S : P278.Geometry.Board n) (k : ℕ) (p q : P278.Geometry.Cell n),
+  (P278.Geometry.before S k).Adj p q ↔ (P278.Geometry.grid S).Adj p q ∧ ↑p.1 < k ∧ ↑q.1 < k
+'P278.Geometry.before_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.before_mono : ∀ {n : ℕ} (S : P278.Geometry.Board n) {i j : ℕ},
+  i ≤ j → P278.Geometry.before S i ≤ P278.Geometry.before S j
+'P278.Geometry.before_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.before_le : ∀ {n : ℕ} (S : P278.Geometry.Board n) (k : ℕ),
+  P278.Geometry.before S k ≤ P278.Geometry.grid S
+'P278.Geometry.before_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.before_zero : ∀ {n : ℕ} (S : P278.Geometry.Board n), P278.Geometry.before S 0 = ⊥
+'P278.Geometry.before_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.before_all : ∀ {n : ℕ} (S : P278.Geometry.Board n), P278.Geometry.before S n = P278.Geometry.grid S
+'P278.Geometry.before_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.layer_mem : ∀ {n : ℕ} (S : P278.Geometry.Board n) (k : ℕ) (p q : P278.Geometry.Cell n),
+  (p, q) ∈ P278.Geometry.layer ((P278.Geometry.columns n) S) k ↔ p ∈ S ∧ q ∈ S ∧ ↑q.1 = k ∧ P278.Geometry.Forward p q
+'P278.Geometry.layer_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.forward_adj : ∀ {n : ℕ} (S : P278.Geometry.Board n) (p q : P278.Geometry.Cell n),
+  (P278.Geometry.grid S).Adj p q ↔ p ∈ S ∧ q ∈ S ∧ (P278.Geometry.Forward p q ∨ P278.Geometry.Forward q p)
+'P278.Geometry.forward_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.add_layer : ∀ {n : ℕ} (S : P278.Geometry.Board n) (k : ℕ),
+  P278.Geometry.addAll (P278.Geometry.before S k) (P278.Geometry.layer ((P278.Geometry.columns n) S) k) =
+    P278.Geometry.before S (k + 1)
+'P278.Geometry.add_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.reached_before : ∀ {n : ℕ} (S : P278.Geometry.Board n) (k : ℕ) (p q : P278.Geometry.Cell n),
+  (P278.Geometry.before S k).Reachable p q → p = q ∨ ↑q.1 < k
+'P278.Geometry.reached_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.openWindow_correct : ∀ {n : ℕ} (S : P278.Geometry.Board n) (k : ℕ)
+  (P : P278.Geometry.Rel P278.Geometry.Row),
+  P278.Geometry.Represents S k P →
+    P278.Geometry.Agree (P278.Geometry.Window k) (P278.Geometry.openWindow k P) (P278.Geometry.before S k).Reachable
+'P278.Geometry.openWindow_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.layer_correct_any : ∀ {n : ℕ} (S : P278.Geometry.Board n) (k : ℕ)
+  (P : P278.Geometry.Rel P278.Geometry.Row),
+  P278.Geometry.Represents S k P →
+    ∀ (es : List (P278.Geometry.Cell n × P278.Geometry.Cell n)),
+      es.Nodup →
+        (∀ (e : P278.Geometry.Cell n × P278.Geometry.Cell n),
+            e ∈ es ↔ e ∈ P278.Geometry.layer ((P278.Geometry.columns n) S) k) →
+          P278.Geometry.Agree (P278.Geometry.Window k) (P278.Geometry.joinAll (P278.Geometry.openWindow k P) es)
+              (P278.Geometry.before S (k + 1)).Reachable ∧
+            ((P278.Geometry.before S (k + 1)).IsAcyclic ↔
+              (P278.Geometry.before S k).IsAcyclic ∧ P278.Geometry.avoids (P278.Geometry.openWindow k P) es)
+'P278.Geometry.layer_correct_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.layer_correct : ∀ {n : ℕ} (S : P278.Geometry.Board n) (k : ℕ) (P : P278.Geometry.Rel P278.Geometry.Row),
+  P278.Geometry.Represents S k P →
+    P278.Geometry.Agree (P278.Geometry.Window k)
+        (P278.Geometry.joinAll (P278.Geometry.openWindow k P) (P278.Geometry.layer ((P278.Geometry.columns n) S) k))
+        (P278.Geometry.before S (k + 1)).Reachable ∧
+      ((P278.Geometry.before S (k + 1)).IsAcyclic ↔
+        (P278.Geometry.before S k).IsAcyclic ∧
+          P278.Geometry.avoids (P278.Geometry.openWindow k P) (P278.Geometry.layer ((P278.Geometry.columns n) S) k))
+'P278.Geometry.layer_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.frontier_correct : ∀ {n : ℕ} (S : P278.Geometry.Board n) (k : ℕ),
+  P278.Geometry.Represents S k (P278.Geometry.part ((P278.Geometry.columns n) S) k) ∧
+    (P278.Geometry.cycleFree ((P278.Geometry.columns n) S) k ↔ (P278.Geometry.before S k).IsAcyclic)
+'P278.Geometry.frontier_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.last_unique : ∀ {n : ℕ} (w : P278.Geometry.Word n) {c d : Fin n},
+  P278.Geometry.LastOccupied w c → P278.Geometry.LastOccupied w d → c = d
+'P278.Geometry.last_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.cross_cut : ∀ {n : ℕ} (S : P278.Geometry.Board n) (k : ℕ) (p q : P278.Geometry.Cell n),
+  ↑p.1 < k →
+    (P278.Geometry.grid S).Reachable p q →
+      ↑q.1 < k ∧ (P278.Geometry.before S k).Reachable p q ∨
+        ∃ x y,
+          (P278.Geometry.before S k).Reachable p x ∧
+            (P278.Geometry.grid S).Adj x y ∧ ↑x.1 + 1 = k ∧ ↑y.1 = k ∧ x.2 = y.2
+'P278.Geometry.cross_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.links_of_connected : ∀ {n : ℕ} (S : P278.Geometry.Board n),
+  (∀ p ∈ S, ∀ q ∈ S, (P278.Geometry.grid S).Reachable p q) →
+    ∀ (m : Fin n), Finset.Nonempty ((P278.Geometry.columns n) S m) → P278.Geometry.Links ((P278.Geometry.columns n) S) m
+'P278.Geometry.links_of_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.links_cover : ∀ {n : ℕ} (S : P278.Geometry.Board n) (m : Fin n),
+  P278.Geometry.Links ((P278.Geometry.columns n) S) m → ∀ k ≤ ↑m + 1, P278.Geometry.Covered S k
+'P278.Geometry.links_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.last_bounds : ∀ {n : ℕ} (S : P278.Geometry.Board n) (m : Fin n),
+  P278.Geometry.LastOccupied ((P278.Geometry.columns n) S) m → ∀ p ∈ S, ↑p.1 < ↑m + 1
+'P278.Geometry.last_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.connected_iff : ∀ {n : ℕ} (S : P278.Geometry.Board n),
+  P278.Geometry.ConnectedWord ((P278.Geometry.columns n) S) ↔
+    Finset.Nonempty S ∧ ∀ p ∈ S, ∀ q ∈ S, (P278.Geometry.grid S).Reachable p q
+'P278.Geometry.connected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.accepts_iff : ∀ {n : ℕ} (S : P278.Geometry.Board n),
+  P278.Geometry.IsSnake S ↔ P278.Geometry.Accepts ((P278.Geometry.columns n) S)
+'P278.Geometry.accepts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.optimal_iff : ∀ {n : ℕ} (S : P278.Geometry.Board n),
+  P278.Geometry.Optimal S ↔ P278.Geometry.Winning ((P278.Geometry.columns n) S)
+'P278.Geometry.optimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.optimal_preserves : ∀ {n : ℕ} (S : { S // P278.Geometry.Optimal S }),
+  Finset.card ↑S = P278.Geometry.weight ↑((P278.Geometry.optimalEquiv n) S) ∧
+    P278.Geometry.Turns ↑S = P278.Geometry.charge ↑((P278.Geometry.optimalEquiv n) S)
+'P278.Geometry.optimal_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.optimal_sum : ∀ {A : Type} [inst : AddCommMonoid A] (f : ℕ → A) (n : ℕ),
+  ∑ S, f (P278.Geometry.Turns ↑S) = ∑ w, f (P278.Geometry.charge ↑w)
+'P278.Geometry.optimal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.contacts_nodup : P278.Geometry.contacts.Nodup
+'P278.Geometry.contacts_nodup' depends on axioms: [propext]
+P278.Geometry.contacts_iff : ∀ (e : P278.Geometry.Site × P278.Geometry.Site),
+  e ∈ P278.Geometry.contacts ↔ e.2.1 = true ∧ (e.1.1 = false ∧ e.1.2 = e.2.2 ∨ e.1.1 = true ∧ ↑e.1.2 + 1 = ↑e.2.2)
+'P278.Geometry.contacts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.mem_localEdges : ∀ (a b : P278.Geometry.Mask) (e : P278.Geometry.Site × P278.Geometry.Site),
+  e ∈ P278.Geometry.localEdges a b ↔
+    e.2.1 = true ∧
+      e.2.2 ∈ b ∧ (e.1.1 = false ∧ e.1.2 ∈ a ∧ e.1.2 = e.2.2 ∨ e.1.1 = true ∧ e.1.2 ∈ b ∧ ↑e.1.2 + 1 = ↑e.2.2)
+'P278.Geometry.mem_localEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.embed_injective : ∀ {n : ℕ} (c : Fin n) {p q : P278.Geometry.Site},
+  P278.Geometry.valid c p → P278.Geometry.valid c q → P278.Geometry.embed c p = P278.Geometry.embed c q → p = q
+'P278.Geometry.embed_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.local_valid : ∀ {n : ℕ} (w : P278.Geometry.Word n) (c : Fin n),
+  ∀ e ∈ P278.Geometry.localEdges (P278.Geometry.left w c) (w c), P278.Geometry.valid c e.1 ∧ P278.Geometry.valid c e.2
+'P278.Geometry.local_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.lifted_nodup : ∀ {n : ℕ} (w : P278.Geometry.Word n) (c : Fin n), (P278.Geometry.lifted w c).Nodup
+'P278.Geometry.lifted_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.left_prev : ∀ {n : ℕ} (w : P278.Geometry.Word n) (c d : Fin n),
+  ↑d + 1 = ↑c → P278.Geometry.left w c = w d
+'P278.Geometry.left_prev' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.right_next : ∀ {n : ℕ} (w : P278.Geometry.Word n) (c d : Fin n),
+  ↑c + 1 = ↑d → P278.Geometry.right w c = w d
+'P278.Geometry.right_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.lifted_mem : ∀ {n : ℕ} (w : P278.Geometry.Word n) (c : Fin n)
+  (e : P278.Geometry.Cell n × P278.Geometry.Cell n), e ∈ P278.Geometry.lifted w c ↔ e ∈ P278.Geometry.layer w ↑c
+'P278.Geometry.lifted_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.transport_scan : ∀ {α β : Type} (f : α → β) (K : α → Prop) (es : List (α × α)) (R : P278.Geometry.Rel α)
+  (T : P278.Geometry.Rel β),
+  (P278.Geometry.Agree K R fun p q => T (f p) (f q)) →
+    (∀ e ∈ es, K e.1 ∧ K e.2) →
+      (P278.Geometry.Agree K (P278.Geometry.joinAll R es) fun p q =>
+          P278.Geometry.joinAll T (List.map (Prod.map f f) es) (f p) (f q)) ∧
+        (P278.Geometry.avoids R es ↔ P278.Geometry.avoids T (List.map (Prod.map f f) es))
+'P278.Geometry.transport_scan' depends on axioms: [propext]
+@P278.Geometry.startRel_correct : ∀ {n : ℕ} (c : Fin n) (P : P278.Geometry.Rel P278.Geometry.Row),
+  P278.Geometry.Agree (P278.Geometry.valid c) (P278.Geometry.startRel P) fun p q =>
+    P278.Geometry.openWindow (↑c) P (P278.Geometry.embed c p) (P278.Geometry.embed c q)
+'P278.Geometry.startRel_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.local_correct : ∀ {n : ℕ} (w : P278.Geometry.Word n) (c : Fin n),
+  P278.Geometry.nextPart (P278.Geometry.left w c) (w c) (P278.Geometry.part w ↑c) = P278.Geometry.part w (↑c + 1) ∧
+    (P278.Geometry.cycleFree w (↑c + 1) ↔
+      P278.Geometry.cycleFree w ↑c ∧ P278.Geometry.safe (P278.Geometry.left w c) (w c) (P278.Geometry.part w ↑c))
+'P278.Geometry.local_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.selected_adj : ∀ {n : ℕ} (S : P278.Geometry.Board n) (p q : ↑↑S),
+  (P278.Geometry.selected S).Adj p q ↔
+    (↑p).1 = (↑q).1 ∧ P278.Geometry.UnitStep ↑(↑p).2 ↑(↑q).2 ∨ (↑p).2 = (↑q).2 ∧ P278.Geometry.UnitStep ↑(↑p).1 ↑(↑q).1
+'P278.Geometry.selected_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.grid_degree : ∀ {n : ℕ} (S : P278.Geometry.Board n) (p : P278.Geometry.Cell n),
+  (P278.Geometry.grid S).degree p = P278.Geometry.vdeg S p + P278.Geometry.hdeg S p
+'P278.Geometry.grid_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.selected_degree : ∀ {n : ℕ} (S : P278.Geometry.Board n) (p : ↑↑S),
+  (P278.Geometry.selected S).degree p = P278.Geometry.vdeg S ↑p + P278.Geometry.hdeg S ↑p
+'P278.Geometry.selected_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.restrict_walk : ∀ {n : ℕ} {S : P278.Geometry.Board n},
+  ∀ G ≤ P278.Geometry.grid S,
+    ∀ {H : SimpleGraph ↑↑S},
+      (∀ (p q : ↑↑S), G.Adj ↑p ↑q → H.Adj p q) →
+        ∀ {p q : P278.Geometry.Cell n} (hp : p ∈ S) (hq : q ∈ S), G.Reachable p q → H.Reachable ⟨p, hp⟩ ⟨q, hq⟩
+'P278.Geometry.restrict_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.selected_reach : ∀ {n : ℕ} (S : P278.Geometry.Board n) (p q : ↑↑S),
+  (P278.Geometry.selected S).Reachable p q ↔ (P278.Geometry.grid S).Reachable ↑p ↑q
+'P278.Geometry.selected_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.selected_acyclic : ∀ {n : ℕ} (S : P278.Geometry.Board n),
+  (P278.Geometry.selected S).IsAcyclic ↔ (P278.Geometry.grid S).IsAcyclic
+'P278.Geometry.selected_acyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.snake_iff_selected : ∀ {n : ℕ} (S : P278.Geometry.Board n),
+  P278.Geometry.IsSnake S ↔ (P278.Geometry.selected S).IsTree ∧ ∀ (p : ↑↑S), (P278.Geometry.selected S).degree p ≤ 2
+'P278.Geometry.snake_iff_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.corner_iff : ∀ {n : ℕ} (S : P278.Geometry.Board n) (p : P278.Geometry.Cell n),
+  P278.Geometry.Corner S p ↔ P278.Geometry.vdeg S p = 1 ∧ P278.Geometry.hdeg S p = 1
+'P278.Geometry.corner_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.turns_corners : ∀ {n : ℕ} (S : P278.Geometry.Board n),
+  P278.Geometry.Turns S = (Finset.filter (P278.Geometry.Corner S) S).card
+'P278.Geometry.turns_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.machine_tree : ∀ {n : ℕ} (S : P278.Geometry.Board n) (t : ℕ),
+  P278.Geometry.Run P278.Geometry.State.start (List.ofFn ((P278.Geometry.columns n) S)) t ↔
+    ((P278.Geometry.selected S).IsTree ∧ ∀ (p : ↑↑S), (P278.Geometry.selected S).degree p ≤ 2) ∧
+      (Finset.filter (P278.Geometry.Corner S) S).card = t
+'P278.Geometry.machine_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.empty_rejected : ∀ (n t : ℕ),
+  ¬P278.Geometry.Run P278.Geometry.State.start (List.ofFn ((P278.Geometry.columns n) ∅)) t
+'P278.Geometry.empty_rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.singleton_board : ∀ {n : ℕ} (p : P278.Geometry.Cell n),
+  P278.Geometry.IsSnake {p} ∧ P278.Geometry.Turns {p} = 0
+'P278.Geometry.singleton_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Growth.lucas_binet : ∀ (q : ℕ), ↑(P278.Growth.lucas q) = Real.goldenRatio ^ q + Real.goldenConj ^ q
+'P278.Growth.lucas_binet' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Growth.lead_pos : ∀ (j : Fin 4), 0 < P278.Growth.lead j
+'P278.Growth.lead_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Growth.normalized : ∀ (j : Fin 4),
+  Filter.Tendsto (fun q => P278.Growth.total j q / (P278.Growth.poly j q * Real.goldenRatio ^ q)) Filter.atTop
+    (nhds (P278.Growth.lead j))
+'P278.Growth.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Growth.total_rate : ∀ (j : Fin 4),
+  Filter.Tendsto (fun q => P278.Growth.total j q ^ (1 / (4 * ↑q + ↑↑j))) Filter.atTop
+    (nhds (Real.goldenRatio ^ (1 / 4)))
+'P278.Growth.total_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Growth.rate_gt_one : 1 < Real.goldenRatio ^ (1 / 4)
+'P278.Growth.rate_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Growth.transfer : ∀ (counts : ℕ → ℝ) (j : Fin 4),
+  (∀ᶠ (q : ℕ) in Filter.atTop, counts (4 * q + ↑j) = P278.Growth.total j q) →
+    Filter.Tendsto (fun q => counts (4 * q + ↑j) ^ (1 / ↑(4 * q + ↑j))) Filter.atTop
+        (nhds (Real.goldenRatio ^ (1 / 4))) ∧
+      1 < Real.goldenRatio ^ (1 / 4)
+'P278.Growth.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.run_cons : ∀ (i : P278.Geometry.State) (b : P278.Geometry.Mask) (bs : List P278.Geometry.Mask) (t : ℕ),
+  P278.Geometry.Run i (b :: bs) t ↔ ∃ j u v, P278.Geometry.step i b = some (j, u) ∧ P278.Geometry.Run j bs v ∧ t = u + v
+'P278.Geometry.run_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.run_nil : ∀ (i : P278.Geometry.State) (t : ℕ), P278.Geometry.Run i [] t ↔ P278.Geometry.finish i = some t
+'P278.Geometry.run_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.run_unique : ∀ {i : P278.Geometry.State} {bs : List P278.Geometry.Mask} {u v : ℕ},
+  P278.Geometry.Run i bs u → P278.Geometry.Run i bs v → u = v
+'P278.Geometry.run_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.done_iff : ∀ (bs : List P278.Geometry.Mask) (t : ℕ),
+  P278.Geometry.Run P278.Geometry.State.done bs t ↔ P278.Geometry.EmptyTail bs ∧ t = 0
+'P278.Geometry.done_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.can_open : ∀ (l a b : P278.Geometry.Mask) (P : P278.Geometry.Rel P278.Geometry.Row),
+  P278.Geometry.legal l a b → P278.Geometry.hits a b P → P278.Geometry.openAll l a P
+'P278.Geometry.can_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.restrict_left : ∀ (l a b : P278.Geometry.Mask),
+  ∀ r ∈ a, P278.Geometry.horizontal (a ∩ l) b r = P278.Geometry.horizontal l b r
+'P278.Geometry.restrict_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.restrict_tau : ∀ (l a b : P278.Geometry.Mask), P278.Geometry.tau (a ∩ l) a b = P278.Geometry.tau l a b
+'P278.Geometry.restrict_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.restrict_legal : ∀ (l a b : P278.Geometry.Mask),
+  P278.Geometry.legal (a ∩ l) a b ↔ P278.Geometry.legal l a b
+'P278.Geometry.restrict_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.restrict_open : ∀ (l a : P278.Geometry.Mask) (P : P278.Geometry.Rel P278.Geometry.Row),
+  P278.Geometry.openAll (a ∩ l) a P ↔ P278.Geometry.openAll l a P
+'P278.Geometry.restrict_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.sealed : ∀ (l a : P278.Geometry.Mask) (P : P278.Geometry.Rel P278.Geometry.Row)
+  (bs : List P278.Geometry.Mask) (t : ℕ),
+  ¬P278.Geometry.openAll l a P →
+    (P278.Geometry.Run (P278.Geometry.State.live a l P) bs t ↔
+      P278.Geometry.joined a P ∧ P278.Geometry.EmptyTail bs ∧ t = P278.Geometry.tau l a ∅)
+'P278.Geometry.sealed' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.advance_iff : ∀ (a l : P278.Geometry.Mask) (P : P278.Geometry.Rel P278.Geometry.Row)
+  (b : P278.Geometry.Mask) (bs : List P278.Geometry.Mask) (t : ℕ),
+  (∃ j u v, P278.Geometry.advance a l P b = some (j, u) ∧ P278.Geometry.Run j bs v ∧ t = u + v) ↔
+    P278.Geometry.allowed l a P b ∧
+      ∃ v,
+        P278.Geometry.Run (P278.Geometry.State.live b (b ∩ a) (P278.Geometry.nextPart a b P)) bs v ∧
+          t = P278.Geometry.tau l a b + v
+'P278.Geometry.advance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.allowed_empty : ∀ (a l : P278.Geometry.Mask) (P : P278.Geometry.Rel P278.Geometry.Row),
+  P278.Geometry.allowed l a P ∅ ↔ a = ∅
+'P278.Geometry.allowed_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.stub_stop : ∀ (a l : P278.Geometry.Mask) (P : P278.Geometry.Rel P278.Geometry.Row) (t : ℕ),
+  P278.Geometry.Run (P278.Geometry.stub a l P) [] t ↔ a ≠ ∅ ∧ P278.Geometry.joined a P ∧ t = P278.Geometry.tau l a ∅
+'P278.Geometry.stub_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.stub_cons : ∀ (a l : P278.Geometry.Mask) (P : P278.Geometry.Rel P278.Geometry.Row)
+  (b : P278.Geometry.Mask) (bs : List P278.Geometry.Mask) (t : ℕ),
+  (a = ∅ → P = Eq) →
+    (P278.Geometry.Run (P278.Geometry.stub a l P) (b :: bs) t ↔
+      a ≠ ∅ ∧ P278.Geometry.joined a P ∧ P278.Geometry.EmptyTail (b :: bs) ∧ t = P278.Geometry.tau l a ∅ ∨
+        P278.Geometry.allowed l a P b ∧
+          ∃ v,
+            P278.Geometry.Run (P278.Geometry.stub b a (P278.Geometry.nextPart a b P)) bs v ∧
+              t = P278.Geometry.tau l a b + v)
+'P278.Geometry.stub_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.col_zero : ∀ {n : ℕ} (w : P278.Geometry.Word n), P278.Geometry.col w 0 = ∅
+'P278.Geometry.col_zero' depends on axioms: [propext, Quot.sound]
+@P278.Geometry.col_succ : ∀ {n : ℕ} (w : P278.Geometry.Word n) (c : Fin n), P278.Geometry.col w (↑c + 1) = w c
+'P278.Geometry.col_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.col_out : ∀ {n : ℕ} (w : P278.Geometry.Word n) (k : ℕ), n < k → P278.Geometry.col w k = ∅
+'P278.Geometry.col_out' depends on axioms: [propext, Quot.sound]
+@P278.Geometry.col_left : ∀ {n : ℕ} (w : P278.Geometry.Word n) (c : Fin n),
+  P278.Geometry.col w ↑c = P278.Geometry.left w c
+'P278.Geometry.col_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.col_right : ∀ {n : ℕ} (w : P278.Geometry.Word n) (c : Fin n),
+  P278.Geometry.col w (↑c + 2) = P278.Geometry.right w c
+'P278.Geometry.col_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.part_empty : ∀ {n : ℕ} (w : P278.Geometry.Word n),
+  ∀ k ≤ n, P278.Geometry.col w k = ∅ → P278.Geometry.part w k = Eq
+'P278.Geometry.part_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.suffix_end : ∀ {n : ℕ} (w : P278.Geometry.Word n), P278.Geometry.suffix w n = []
+'P278.Geometry.suffix_end' depends on axioms: [propext, Quot.sound]
+@P278.Geometry.suffix_step : ∀ {n : ℕ} (w : P278.Geometry.Word n),
+  ∀ k < n, P278.Geometry.suffix w k = P278.Geometry.col w (k + 1) :: P278.Geometry.suffix w (k + 1)
+'P278.Geometry.suffix_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.empty_suffix : ∀ {n : ℕ} (w : P278.Geometry.Word n),
+  ∀ k ≤ n, P278.Geometry.EmptyTail (P278.Geometry.suffix w k) ↔ ∀ (i : ℕ), k < i → P278.Geometry.col w i = ∅
+'P278.Geometry.empty_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.tally_step : ∀ {n : ℕ} (w : P278.Geometry.Word n),
+  ∀ k ≤ n, P278.Geometry.tally w k = P278.Geometry.feeAt w k + P278.Geometry.tally w (k + 1)
+'P278.Geometry.tally_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.tally_last : ∀ {n : ℕ} (w : P278.Geometry.Word n),
+  ∀ k ≤ n,
+    (∀ (i : ℕ), k < i → P278.Geometry.col w i = ∅) →
+      P278.Geometry.tally w k = P278.Geometry.tau (P278.Geometry.col w (k - 1)) (P278.Geometry.col w k) ∅
+'P278.Geometry.tally_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.tally_charge : ∀ {n : ℕ} (w : P278.Geometry.Word n), P278.Geometry.tally w 0 = P278.Geometry.charge w
+'P278.Geometry.tally_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.plan_step : ∀ {n : ℕ} (w : P278.Geometry.Word n) (k : ℕ),
+  P278.Geometry.plan w k ↔ P278.Geometry.ending w k ∨ P278.Geometry.pass w k ∧ P278.Geometry.plan w (k + 1)
+'P278.Geometry.plan_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.plan_end : ∀ {n : ℕ} (w : P278.Geometry.Word n), P278.Geometry.plan w n ↔ P278.Geometry.ending w n
+'P278.Geometry.plan_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.run_plan : ∀ {n : ℕ} (w : P278.Geometry.Word n),
+  ∀ k ≤ n,
+    ∀ (t : ℕ),
+      P278.Geometry.Run (P278.Geometry.current w k) (P278.Geometry.suffix w k) t ↔
+        P278.Geometry.plan w k ∧ t = P278.Geometry.tally w k
+'P278.Geometry.run_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.ending_iff : ∀ {n : ℕ} (w : P278.Geometry.Word n) (m : Fin n),
+  P278.Geometry.ending w (↑m + 1) ↔ P278.Geometry.LastOccupied w m ∧ P278.Geometry.OneBlock w m
+'P278.Geometry.ending_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.links_iff : ∀ {n : ℕ} (w : P278.Geometry.Word n) (m : Fin n),
+  P278.Geometry.Links w m ↔
+    ∀ i < ↑m + 1, P278.Geometry.hits (P278.Geometry.col w i) (P278.Geometry.col w (i + 1)) (P278.Geometry.part w i)
+'P278.Geometry.links_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.safe_iff : ∀ {n : ℕ} (w : P278.Geometry.Word n),
+  ∀ k ≤ n,
+    P278.Geometry.cycleFree w k ↔
+      ∀ i < k, P278.Geometry.safe (P278.Geometry.col w i) (P278.Geometry.col w (i + 1)) (P278.Geometry.part w i)
+'P278.Geometry.safe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.deg_iff : ∀ {n : ℕ} (w : P278.Geometry.Word n),
+  P278.Geometry.DegreeOK w ↔
+    ∀ i ≤ n, P278.Geometry.legal (P278.Geometry.col w (i - 1)) (P278.Geometry.col w i) (P278.Geometry.col w (i + 1))
+'P278.Geometry.deg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Geometry.legal_less : ∀ (l a b : P278.Geometry.Mask), P278.Geometry.legal l a b → P278.Geometry.legal l a ∅
+'P278.Geometry.legal_less' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.plan_iff : ∀ {n : ℕ} (w : P278.Geometry.Word n), P278.Geometry.plan w 0 ↔ P278.Geometry.Accepts w
+'P278.Geometry.plan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.machine_correct : ∀ {n : ℕ} (w : P278.Geometry.Word n) (t : ℕ),
+  P278.Geometry.Run P278.Geometry.State.start (List.ofFn w) t ↔ P278.Geometry.Accepts w ∧ P278.Geometry.charge w = t
+'P278.Geometry.machine_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Geometry.board_correct : ∀ {n : ℕ} (S : P278.Geometry.Board n) (t : ℕ),
+  P278.Geometry.Run P278.Geometry.State.start (List.ofFn ((P278.Geometry.columns n) S)) t ↔
+    P278.Geometry.IsSnake S ∧ P278.Geometry.Turns S = t
+'P278.Geometry.board_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Growth.band_coeff : ∀ (j : Fin 4),
+  P278.Growth.clearDenom j (P278.Growth.section4 j P278.Growth.band) = P278.Growth.numerator j
+'P278.Growth.band_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Growth.count_eq : ∀ (j : Fin 4) (q : ℕ), P278.Growth.count (4 * q + ↑j) = P278.Growth.total j q
+'P278.Growth.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Growth.count_rate : ∀ (j : Fin 4),
+  Filter.Tendsto (fun q => P278.Growth.count (4 * q + ↑j) ^ (1 / ↑(4 * q + ↑j))) Filter.atTop
+      (nhds (Real.goldenRatio ^ (1 / 4))) ∧
+    1 < Real.goldenRatio ^ (1 / 4)
+'P278.Growth.count_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Growth.count_walks : ∀ (n : ℕ),
+  P278.Growth.count n = (if n = 2 then 8 else if n = 6 then 136 else 0) + Strip.walks 1 Strip.edges Strip.terminal n 0
+'P278.Growth.count_walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.certified_row : P278.Bridge.OK →
+  ∀ {i : ℕ},
+    i < 471 →
+      P278.Bridge.finishB (P278.Bridge.states i) = P278.Bridge.full.terminal i ∧
+        (∀ e ∈ P278.Bridge.full.edges i, List.find? (fun a => a.mask == e.mask) (P278.Bridge.full.edges i) = some e) ∧
+          ∀ m < 64, P278.Bridge.localCheck P278.Bridge.states P278.Bridge.full i m = true
+'P278.Bridge.certified_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.entry_ok : P278.Bridge.OK →
+  ∀ {i m : ℕ},
+    i < 471 →
+      m < 64 →
+        ∀ (j : P278.Geometry.State) (t : ℕ),
+          P278.Geometry.step (P278.Bridge.unpackS (P278.Bridge.states i)) (P278.Bridge.decode (P278.Bridge.bits m)) =
+              some (j, t) ↔
+            ∃ e ∈ P278.Bridge.full.edges i,
+              e.mask = m ∧ P278.Bridge.unpackS (P278.Bridge.states e.dst) = j ∧ e.turns = t
+'P278.Bridge.entry_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.simulate : P278.Bridge.OK →
+  ∀ {w : List ℕ} {t i : ℕ},
+    (∀ m ∈ w, m < 64) →
+      i < 471 →
+        (Band.Run P278.Bridge.full i w t ↔
+          P278.Geometry.Run (P278.Bridge.unpackS (P278.Bridge.states i))
+            (List.map (fun m => P278.Bridge.decode (P278.Bridge.bits m)) w) t)
+'P278.Bridge.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.bridge : P278.Bridge.OK →
+  ∀ (w : List ℕ) (t : ℕ),
+    (∀ m ∈ w, m < 64) →
+      (Band.Run Band.Six.core 0 w t ↔
+        P278.Geometry.Run P278.Geometry.State.start (List.map (fun m => P278.Bridge.decode (P278.Bridge.bits m)) w) t)
+'P278.Bridge.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Join.coefficient : ∀ {R : Type} [inst : CommRing R] (y : R) (n : ℕ),
+  (PowerSeries.coeff n) (P278.Join.generating y) = ∑ S, y ^ P278.Geometry.Turns ↑S
+'P278.Join.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Join.zero_width : ∀ {R : Type} [inst : CommRing R] (y : R), (PowerSeries.coeff 0) (P278.Join.generating y) = 0
+'P278.Join.zero_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Join.generating_eq : ∀ {R : Type} [inst : CommRing R] (y : R),
+  P278.Join.TableSimulation →
+    P278.Join.generating y =
+      Strip.ev PowerSeries.X (PowerSeries.C y) Strip.corr + Strip.series y Strip.edges Strip.terminal 0
+'P278.Join.generating_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Join.den_unit : ∀ {R : Type} [inst : CommRing R] (y : R), IsUnit (P278.Join.den y)
+'P278.Join.den_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Join.cleared : ∀ {R : Type} [inst : CommRing R] (y : R),
+  P278.Join.TableSimulation →
+    P278.Join.den y ^ 2 * P278.Join.generating y = P278.Join.first y + P278.Join.den y * P278.Join.second y
+'P278.Join.cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Join.rational : ∀ {R : Type} [inst : CommRing R] (y : R),
+  P278.Join.TableSimulation →
+    P278.Join.generating y =
+      P278.Join.first y * Ring.inverse (P278.Join.den y) ^ 2 + P278.Join.second y * Ring.inverse (P278.Join.den y)
+'P278.Join.rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Join.real_counts : P278.Join.TableSimulation → ∀ (n : ℕ), ↑(P278.Join.totalBoards n) = P278.Growth.count n
+'P278.Join.real_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Join.totals : P278.Join.TableSimulation →
+  ∀ (j : Fin 4) (q : ℕ), ↑(P278.Join.totalBoards (4 * q + ↑j)) = P278.Growth.total j q
+'P278.Join.totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Join.leading : P278.Join.TableSimulation →
+  ∀ (j : Fin 4),
+    Filter.Tendsto (fun q => ↑(P278.Join.totalBoards (4 * q + ↑j)) / (P278.Growth.poly j q * Real.goldenRatio ^ q))
+        Filter.atTop (nhds (P278.Growth.lead j)) ∧
+      0 < P278.Growth.lead j
+'P278.Join.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Join.rate : P278.Join.TableSimulation →
+  ∀ (j : Fin 4),
+    Filter.Tendsto (fun q => ↑(P278.Join.totalBoards (4 * q + ↑j)) ^ (1 / ↑(4 * q + ↑j))) Filter.atTop
+        (nhds (Real.goldenRatio ^ (1 / 4))) ∧
+      1 < Real.goldenRatio ^ (1 / 4)
+'P278.Join.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.t0x7 : (List.range' 0 7).all P278.Bridge.good = true
+'P278.Bridge.t0x7' depends on axioms: [propext]
+P278.Bridge.t7x14 : (List.range' 7 7).all P278.Bridge.good = true
+'P278.Bridge.t7x14' depends on axioms: [propext]
+P278.Bridge.t0x14 : (List.range' 0 14).all P278.Bridge.good = true
+'P278.Bridge.t0x14' depends on axioms: [propext]
+P278.Bridge.t14x21 : (List.range' 14 7).all P278.Bridge.good = true
+'P278.Bridge.t14x21' depends on axioms: [propext]
+P278.Bridge.t21x29 : (List.range' 21 8).all P278.Bridge.good = true
+'P278.Bridge.t21x29' depends on axioms: [propext]
+P278.Bridge.t14x29 : (List.range' 14 15).all P278.Bridge.good = true
+'P278.Bridge.t14x29' depends on axioms: [propext]
+P278.Bridge.t0x29 : (List.range' 0 29).all P278.Bridge.good = true
+'P278.Bridge.t0x29' depends on axioms: [propext]
+P278.Bridge.t29x36 : (List.range' 29 7).all P278.Bridge.good = true
+'P278.Bridge.t29x36' depends on axioms: [propext]
+P278.Bridge.t36x43 : (List.range' 36 7).all P278.Bridge.good = true
+'P278.Bridge.t36x43' depends on axioms: [propext]
+P278.Bridge.t29x43 : (List.range' 29 14).all P278.Bridge.good = true
+'P278.Bridge.t29x43' depends on axioms: [propext]
+P278.Bridge.t43x50 : (List.range' 43 7).all P278.Bridge.good = true
+'P278.Bridge.t43x50' depends on axioms: [propext]
+P278.Bridge.t50x58 : (List.range' 50 8).all P278.Bridge.good = true
+'P278.Bridge.t50x58' depends on axioms: [propext]
+P278.Bridge.t43x58 : (List.range' 43 15).all P278.Bridge.good = true
+'P278.Bridge.t43x58' depends on axioms: [propext]
+P278.Bridge.t29x58 : (List.range' 29 29).all P278.Bridge.good = true
+'P278.Bridge.t29x58' depends on axioms: [propext]
+P278.Bridge.t0x58 : (List.range' 0 58).all P278.Bridge.good = true
+'P278.Bridge.t0x58' depends on axioms: [propext]
+P278.Bridge.t58x65 : (List.range' 58 7).all P278.Bridge.good = true
+'P278.Bridge.t58x65' depends on axioms: [propext]
+P278.Bridge.t65x72 : (List.range' 65 7).all P278.Bridge.good = true
+'P278.Bridge.t65x72' depends on axioms: [propext]
+P278.Bridge.t58x72 : (List.range' 58 14).all P278.Bridge.good = true
+'P278.Bridge.t58x72' depends on axioms: [propext]
+P278.Bridge.t72x79 : (List.range' 72 7).all P278.Bridge.good = true
+'P278.Bridge.t72x79' depends on axioms: [propext]
+P278.Bridge.t79x87 : (List.range' 79 8).all P278.Bridge.good = true
+'P278.Bridge.t79x87' depends on axioms: [propext]
+P278.Bridge.t72x87 : (List.range' 72 15).all P278.Bridge.good = true
+'P278.Bridge.t72x87' depends on axioms: [propext]
+P278.Bridge.t58x87 : (List.range' 58 29).all P278.Bridge.good = true
+'P278.Bridge.t58x87' depends on axioms: [propext]
+P278.Bridge.t87x94 : (List.range' 87 7).all P278.Bridge.good = true
+'P278.Bridge.t87x94' depends on axioms: [propext]
+P278.Bridge.t94x102 : (List.range' 94 8).all P278.Bridge.good = true
+'P278.Bridge.t94x102' depends on axioms: [propext]
+P278.Bridge.t87x102 : (List.range' 87 15).all P278.Bridge.good = true
+'P278.Bridge.t87x102' depends on axioms: [propext]
+P278.Bridge.t102x109 : (List.range' 102 7).all P278.Bridge.good = true
+'P278.Bridge.t102x109' depends on axioms: [propext]
+P278.Bridge.t109x117 : (List.range' 109 8).all P278.Bridge.good = true
+'P278.Bridge.t109x117' depends on axioms: [propext]
+P278.Bridge.t102x117 : (List.range' 102 15).all P278.Bridge.good = true
+'P278.Bridge.t102x117' depends on axioms: [propext]
+P278.Bridge.t87x117 : (List.range' 87 30).all P278.Bridge.good = true
+'P278.Bridge.t87x117' depends on axioms: [propext]
+P278.Bridge.t58x117 : (List.range' 58 59).all P278.Bridge.good = true
+'P278.Bridge.t58x117' depends on axioms: [propext]
+P278.Bridge.t0x117 : (List.range' 0 117).all P278.Bridge.good = true
+'P278.Bridge.t0x117' depends on axioms: [propext]
+P278.Bridge.t117x124 : (List.range' 117 7).all P278.Bridge.good = true
+'P278.Bridge.t117x124' depends on axioms: [propext]
+P278.Bridge.t124x131 : (List.range' 124 7).all P278.Bridge.good = true
+'P278.Bridge.t124x131' depends on axioms: [propext]
+P278.Bridge.t117x131 : (List.range' 117 14).all P278.Bridge.good = true
+'P278.Bridge.t117x131' depends on axioms: [propext]
+P278.Bridge.t131x138 : (List.range' 131 7).all P278.Bridge.good = true
+'P278.Bridge.t131x138' depends on axioms: [propext]
+P278.Bridge.t138x146 : (List.range' 138 8).all P278.Bridge.good = true
+'P278.Bridge.t138x146' depends on axioms: [propext]
+P278.Bridge.t131x146 : (List.range' 131 15).all P278.Bridge.good = true
+'P278.Bridge.t131x146' depends on axioms: [propext]
+P278.Bridge.t117x146 : (List.range' 117 29).all P278.Bridge.good = true
+'P278.Bridge.t117x146' depends on axioms: [propext]
+P278.Bridge.t146x153 : (List.range' 146 7).all P278.Bridge.good = true
+'P278.Bridge.t146x153' depends on axioms: [propext]
+P278.Bridge.t153x161 : (List.range' 153 8).all P278.Bridge.good = true
+'P278.Bridge.t153x161' depends on axioms: [propext]
+P278.Bridge.t146x161 : (List.range' 146 15).all P278.Bridge.good = true
+'P278.Bridge.t146x161' depends on axioms: [propext]
+P278.Bridge.t161x168 : (List.range' 161 7).all P278.Bridge.good = true
+'P278.Bridge.t161x168' depends on axioms: [propext]
+P278.Bridge.t168x176 : (List.range' 168 8).all P278.Bridge.good = true
+'P278.Bridge.t168x176' depends on axioms: [propext]
+P278.Bridge.t161x176 : (List.range' 161 15).all P278.Bridge.good = true
+'P278.Bridge.t161x176' depends on axioms: [propext]
+P278.Bridge.t146x176 : (List.range' 146 30).all P278.Bridge.good = true
+'P278.Bridge.t146x176' depends on axioms: [propext]
+P278.Bridge.t117x176 : (List.range' 117 59).all P278.Bridge.good = true
+'P278.Bridge.t117x176' depends on axioms: [propext]
+P278.Bridge.t176x183 : (List.range' 176 7).all P278.Bridge.good = true
+'P278.Bridge.t176x183' depends on axioms: [propext]
+P278.Bridge.t183x190 : (List.range' 183 7).all P278.Bridge.good = true
+'P278.Bridge.t183x190' depends on axioms: [propext]
+P278.Bridge.t176x190 : (List.range' 176 14).all P278.Bridge.good = true
+'P278.Bridge.t176x190' depends on axioms: [propext]
+P278.Bridge.t190x197 : (List.range' 190 7).all P278.Bridge.good = true
+'P278.Bridge.t190x197' depends on axioms: [propext]
+P278.Bridge.t197x205 : (List.range' 197 8).all P278.Bridge.good = true
+'P278.Bridge.t197x205' depends on axioms: [propext]
+P278.Bridge.t190x205 : (List.range' 190 15).all P278.Bridge.good = true
+'P278.Bridge.t190x205' depends on axioms: [propext]
+P278.Bridge.t176x205 : (List.range' 176 29).all P278.Bridge.good = true
+'P278.Bridge.t176x205' depends on axioms: [propext]
+P278.Bridge.t205x212 : (List.range' 205 7).all P278.Bridge.good = true
+'P278.Bridge.t205x212' depends on axioms: [propext]
+P278.Bridge.t212x220 : (List.range' 212 8).all P278.Bridge.good = true
+'P278.Bridge.t212x220' depends on axioms: [propext]
+P278.Bridge.t205x220 : (List.range' 205 15).all P278.Bridge.good = true
+'P278.Bridge.t205x220' depends on axioms: [propext]
+P278.Bridge.t220x227 : (List.range' 220 7).all P278.Bridge.good = true
+'P278.Bridge.t220x227' depends on axioms: [propext]
+P278.Bridge.t227x235 : (List.range' 227 8).all P278.Bridge.good = true
+'P278.Bridge.t227x235' depends on axioms: [propext]
+P278.Bridge.t220x235 : (List.range' 220 15).all P278.Bridge.good = true
+'P278.Bridge.t220x235' depends on axioms: [propext]
+P278.Bridge.t205x235 : (List.range' 205 30).all P278.Bridge.good = true
+'P278.Bridge.t205x235' depends on axioms: [propext]
+P278.Bridge.t176x235 : (List.range' 176 59).all P278.Bridge.good = true
+'P278.Bridge.t176x235' depends on axioms: [propext]
+P278.Bridge.t117x235 : (List.range' 117 118).all P278.Bridge.good = true
+'P278.Bridge.t117x235' depends on axioms: [propext]
+P278.Bridge.t0x235 : (List.range' 0 235).all P278.Bridge.good = true
+'P278.Bridge.t0x235' depends on axioms: [propext]
+P278.Bridge.t235x242 : (List.range' 235 7).all P278.Bridge.good = true
+'P278.Bridge.t235x242' depends on axioms: [propext]
+P278.Bridge.t242x249 : (List.range' 242 7).all P278.Bridge.good = true
+'P278.Bridge.t242x249' depends on axioms: [propext]
+P278.Bridge.t235x249 : (List.range' 235 14).all P278.Bridge.good = true
+'P278.Bridge.t235x249' depends on axioms: [propext]
+P278.Bridge.t249x256 : (List.range' 249 7).all P278.Bridge.good = true
+'P278.Bridge.t249x256' depends on axioms: [propext]
+P278.Bridge.t256x264 : (List.range' 256 8).all P278.Bridge.good = true
+'P278.Bridge.t256x264' depends on axioms: [propext]
+P278.Bridge.t249x264 : (List.range' 249 15).all P278.Bridge.good = true
+'P278.Bridge.t249x264' depends on axioms: [propext]
+P278.Bridge.t235x264 : (List.range' 235 29).all P278.Bridge.good = true
+'P278.Bridge.t235x264' depends on axioms: [propext]
+P278.Bridge.t264x271 : (List.range' 264 7).all P278.Bridge.good = true
+'P278.Bridge.t264x271' depends on axioms: [propext]
+P278.Bridge.t271x279 : (List.range' 271 8).all P278.Bridge.good = true
+'P278.Bridge.t271x279' depends on axioms: [propext]
+P278.Bridge.t264x279 : (List.range' 264 15).all P278.Bridge.good = true
+'P278.Bridge.t264x279' depends on axioms: [propext]
+P278.Bridge.t279x286 : (List.range' 279 7).all P278.Bridge.good = true
+'P278.Bridge.t279x286' depends on axioms: [propext]
+P278.Bridge.t286x294 : (List.range' 286 8).all P278.Bridge.good = true
+'P278.Bridge.t286x294' depends on axioms: [propext]
+P278.Bridge.t279x294 : (List.range' 279 15).all P278.Bridge.good = true
+'P278.Bridge.t279x294' depends on axioms: [propext]
+P278.Bridge.t264x294 : (List.range' 264 30).all P278.Bridge.good = true
+'P278.Bridge.t264x294' depends on axioms: [propext]
+P278.Bridge.t235x294 : (List.range' 235 59).all P278.Bridge.good = true
+'P278.Bridge.t235x294' depends on axioms: [propext]
+P278.Bridge.t294x301 : (List.range' 294 7).all P278.Bridge.good = true
+'P278.Bridge.t294x301' depends on axioms: [propext]
+P278.Bridge.t301x308 : (List.range' 301 7).all P278.Bridge.good = true
+'P278.Bridge.t301x308' depends on axioms: [propext]
+P278.Bridge.t294x308 : (List.range' 294 14).all P278.Bridge.good = true
+'P278.Bridge.t294x308' depends on axioms: [propext]
+P278.Bridge.t308x315 : (List.range' 308 7).all P278.Bridge.good = true
+'P278.Bridge.t308x315' depends on axioms: [propext]
+P278.Bridge.t315x323 : (List.range' 315 8).all P278.Bridge.good = true
+'P278.Bridge.t315x323' depends on axioms: [propext]
+P278.Bridge.t308x323 : (List.range' 308 15).all P278.Bridge.good = true
+'P278.Bridge.t308x323' depends on axioms: [propext]
+P278.Bridge.t294x323 : (List.range' 294 29).all P278.Bridge.good = true
+'P278.Bridge.t294x323' depends on axioms: [propext]
+P278.Bridge.t323x330 : (List.range' 323 7).all P278.Bridge.good = true
+'P278.Bridge.t323x330' depends on axioms: [propext]
+P278.Bridge.t330x338 : (List.range' 330 8).all P278.Bridge.good = true
+'P278.Bridge.t330x338' depends on axioms: [propext]
+P278.Bridge.t323x338 : (List.range' 323 15).all P278.Bridge.good = true
+'P278.Bridge.t323x338' depends on axioms: [propext]
+P278.Bridge.t338x345 : (List.range' 338 7).all P278.Bridge.good = true
+'P278.Bridge.t338x345' depends on axioms: [propext]
+P278.Bridge.t345x353 : (List.range' 345 8).all P278.Bridge.good = true
+'P278.Bridge.t345x353' depends on axioms: [propext]
+P278.Bridge.t338x353 : (List.range' 338 15).all P278.Bridge.good = true
+'P278.Bridge.t338x353' depends on axioms: [propext]
+P278.Bridge.t323x353 : (List.range' 323 30).all P278.Bridge.good = true
+'P278.Bridge.t323x353' depends on axioms: [propext]
+P278.Bridge.t294x353 : (List.range' 294 59).all P278.Bridge.good = true
+'P278.Bridge.t294x353' depends on axioms: [propext]
+P278.Bridge.t235x353 : (List.range' 235 118).all P278.Bridge.good = true
+'P278.Bridge.t235x353' depends on axioms: [propext]
+P278.Bridge.t353x360 : (List.range' 353 7).all P278.Bridge.good = true
+'P278.Bridge.t353x360' depends on axioms: [propext]
+P278.Bridge.t360x367 : (List.range' 360 7).all P278.Bridge.good = true
+'P278.Bridge.t360x367' depends on axioms: [propext]
+P278.Bridge.t353x367 : (List.range' 353 14).all P278.Bridge.good = true
+'P278.Bridge.t353x367' depends on axioms: [propext]
+P278.Bridge.t367x374 : (List.range' 367 7).all P278.Bridge.good = true
+'P278.Bridge.t367x374' depends on axioms: [propext]
+P278.Bridge.t374x382 : (List.range' 374 8).all P278.Bridge.good = true
+'P278.Bridge.t374x382' depends on axioms: [propext]
+P278.Bridge.t367x382 : (List.range' 367 15).all P278.Bridge.good = true
+'P278.Bridge.t367x382' depends on axioms: [propext]
+P278.Bridge.t353x382 : (List.range' 353 29).all P278.Bridge.good = true
+'P278.Bridge.t353x382' depends on axioms: [propext]
+P278.Bridge.t382x389 : (List.range' 382 7).all P278.Bridge.good = true
+'P278.Bridge.t382x389' depends on axioms: [propext]
+P278.Bridge.t389x397 : (List.range' 389 8).all P278.Bridge.good = true
+'P278.Bridge.t389x397' depends on axioms: [propext]
+P278.Bridge.t382x397 : (List.range' 382 15).all P278.Bridge.good = true
+'P278.Bridge.t382x397' depends on axioms: [propext]
+P278.Bridge.t397x404 : (List.range' 397 7).all P278.Bridge.good = true
+'P278.Bridge.t397x404' depends on axioms: [propext]
+P278.Bridge.t404x412 : (List.range' 404 8).all P278.Bridge.good = true
+'P278.Bridge.t404x412' depends on axioms: [propext]
+P278.Bridge.t397x412 : (List.range' 397 15).all P278.Bridge.good = true
+'P278.Bridge.t397x412' depends on axioms: [propext]
+P278.Bridge.t382x412 : (List.range' 382 30).all P278.Bridge.good = true
+'P278.Bridge.t382x412' depends on axioms: [propext]
+P278.Bridge.t353x412 : (List.range' 353 59).all P278.Bridge.good = true
+'P278.Bridge.t353x412' depends on axioms: [propext]
+P278.Bridge.t412x419 : (List.range' 412 7).all P278.Bridge.good = true
+'P278.Bridge.t412x419' depends on axioms: [propext]
+P278.Bridge.t419x426 : (List.range' 419 7).all P278.Bridge.good = true
+'P278.Bridge.t419x426' depends on axioms: [propext]
+P278.Bridge.t412x426 : (List.range' 412 14).all P278.Bridge.good = true
+'P278.Bridge.t412x426' depends on axioms: [propext]
+P278.Bridge.t426x433 : (List.range' 426 7).all P278.Bridge.good = true
+'P278.Bridge.t426x433' depends on axioms: [propext]
+P278.Bridge.t433x441 : (List.range' 433 8).all P278.Bridge.good = true
+'P278.Bridge.t433x441' depends on axioms: [propext]
+P278.Bridge.t426x441 : (List.range' 426 15).all P278.Bridge.good = true
+'P278.Bridge.t426x441' depends on axioms: [propext]
+P278.Bridge.t412x441 : (List.range' 412 29).all P278.Bridge.good = true
+'P278.Bridge.t412x441' depends on axioms: [propext]
+P278.Bridge.t441x448 : (List.range' 441 7).all P278.Bridge.good = true
+'P278.Bridge.t441x448' depends on axioms: [propext]
+P278.Bridge.t448x456 : (List.range' 448 8).all P278.Bridge.good = true
+'P278.Bridge.t448x456' depends on axioms: [propext]
+P278.Bridge.t441x456 : (List.range' 441 15).all P278.Bridge.good = true
+'P278.Bridge.t441x456' depends on axioms: [propext]
+P278.Bridge.t456x463 : (List.range' 456 7).all P278.Bridge.good = true
+'P278.Bridge.t456x463' depends on axioms: [propext]
+P278.Bridge.t463x471 : (List.range' 463 8).all P278.Bridge.good = true
+'P278.Bridge.t463x471' depends on axioms: [propext]
+P278.Bridge.t456x471 : (List.range' 456 15).all P278.Bridge.good = true
+'P278.Bridge.t456x471' depends on axioms: [propext]
+P278.Bridge.t441x471 : (List.range' 441 30).all P278.Bridge.good = true
+'P278.Bridge.t441x471' depends on axioms: [propext]
+P278.Bridge.t412x471 : (List.range' 412 59).all P278.Bridge.good = true
+'P278.Bridge.t412x471' depends on axioms: [propext]
+P278.Bridge.t353x471 : (List.range' 353 118).all P278.Bridge.good = true
+'P278.Bridge.t353x471' depends on axioms: [propext]
+P278.Bridge.t235x471 : (List.range' 235 236).all P278.Bridge.good = true
+'P278.Bridge.t235x471' depends on axioms: [propext]
+P278.Bridge.t0x471 : (List.range' 0 471).all P278.Bridge.good = true
+'P278.Bridge.t0x471' depends on axioms: [propext]
+P278.Bridge.rows : (List.range 471).all P278.Bridge.good = true
+'P278.Bridge.rows' depends on axioms: [propext]
+Six.simulation : P278.Join.TableSimulation
+'Six.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.area : Six.Area
+'Six.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Six.distribution : Six.Distribution
+'Six.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.exactCounts : Six.Exact
+'Six.exactCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.asymptotics : Six.Asymptotics
+'Six.asymptotics' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.exponential : Six.Exponential
+'Six.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+Six.complete : Six.Complete
+'Six.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.mem_six : ∀ (r : P278.Geometry.Row), r ∈ P278.Bridge.six
+'P278.Bridge.mem_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.mem_decode : ∀ (a : P278.Bridge.Bits) (r : P278.Geometry.Row), r ∈ P278.Bridge.decode a ↔ a r = true
+'P278.Bridge.mem_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.dec_zero : P278.Bridge.decode P278.Bridge.zero = ∅
+'P278.Bridge.dec_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.dec_land : ∀ (a b : P278.Bridge.Bits),
+  P278.Bridge.decode (P278.Bridge.land a b) = P278.Bridge.decode a ∩ P278.Bridge.decode b
+'P278.Bridge.dec_land' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.popB : ∀ (p : P278.Bridge.Bits), List.countP p P278.Bridge.six = Finset.card (P278.Bridge.decode p)
+'P278.Bridge.popB' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.vert_ok : ∀ (a : P278.Bridge.Bits) (r : P278.Geometry.Row),
+  P278.Bridge.vert a r = P278.Geometry.vertical (P278.Bridge.decode a) r
+'P278.Bridge.vert_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.horiz_ok : ∀ (a b : P278.Bridge.Bits) (r : P278.Geometry.Row),
+  P278.Bridge.horiz a b r = P278.Geometry.horizontal (P278.Bridge.decode a) (P278.Bridge.decode b) r
+'P278.Bridge.horiz_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.cost_ok : ∀ (l a b : P278.Bridge.Bits),
+  P278.Bridge.cost l a b = P278.Geometry.tau (P278.Bridge.decode l) (P278.Bridge.decode a) (P278.Bridge.decode b)
+'P278.Bridge.cost_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.empty_ok : ∀ (a : P278.Bridge.Bits), P278.Bridge.isEmpty a = true ↔ P278.Bridge.decode a = ∅
+'P278.Bridge.empty_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.legal_ok : ∀ (l a b : P278.Bridge.Bits),
+  P278.Bridge.legalB l a b = true ↔
+    P278.Geometry.legal (P278.Bridge.decode l) (P278.Bridge.decode a) (P278.Bridge.decode b)
+'P278.Bridge.legal_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.hit_ok : ∀ (a b : P278.Bridge.Bits) (p : P278.Bridge.BR P278.Geometry.Row),
+  P278.Bridge.hitB a b p = true ↔
+    P278.Geometry.hits (P278.Bridge.decode a) (P278.Bridge.decode b) (P278.Bridge.unpack p)
+'P278.Bridge.hit_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.joined_ok : ∀ (a : P278.Bridge.Bits) (p : P278.Bridge.BR P278.Geometry.Row),
+  P278.Bridge.joinedB a p = true ↔ P278.Geometry.joined (P278.Bridge.decode a) (P278.Bridge.unpack p)
+'P278.Bridge.joined_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.open_ok : ∀ (l a : P278.Bridge.Bits) (p : P278.Bridge.BR P278.Geometry.Row),
+  P278.Bridge.openB l a p = true ↔
+    P278.Geometry.openAll (P278.Bridge.decode l) (P278.Bridge.decode a) (P278.Bridge.unpack p)
+'P278.Bridge.open_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.to_merge : ∀ (p : P278.Bridge.BR P278.Geometry.Site) (u v : P278.Geometry.Site),
+  P278.Bridge.toRel (P278.Bridge.mergeB p u v) = P278.Geometry.merge (P278.Bridge.toRel p) u v
+'P278.Bridge.to_merge' depends on axioms: [propext, Quot.sound]
+P278.Bridge.scan_ok : ∀ (p : P278.Bridge.BR P278.Geometry.Site) (es : List (P278.Geometry.Site × P278.Geometry.Site)),
+  P278.Bridge.toRel (P278.Bridge.scan p es) = P278.Geometry.joinAll (P278.Bridge.toRel p) es ∧
+    (P278.Bridge.safeB p es = true ↔ P278.Geometry.avoids (P278.Bridge.toRel p) es)
+'P278.Bridge.scan_ok' depends on axioms: [propext, Quot.sound]
+P278.Bridge.init_ok : ∀ (p : P278.Bridge.BR P278.Geometry.Row),
+  P278.Bridge.toRel (P278.Bridge.initB p) = P278.Geometry.startRel (P278.Bridge.unpack p)
+'P278.Bridge.init_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.links_ok : ∀ (a b : P278.Bridge.Bits),
+  P278.Bridge.links a b = P278.Geometry.localEdges (P278.Bridge.decode a) (P278.Bridge.decode b)
+'P278.Bridge.links_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.update_ok : ∀ (a b : P278.Bridge.Bits) (p : P278.Bridge.BR P278.Geometry.Row),
+  P278.Bridge.unpack (P278.Bridge.update a b p) =
+    P278.Geometry.nextPart (P278.Bridge.decode a) (P278.Bridge.decode b) (P278.Bridge.unpack p)
+'P278.Bridge.update_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.safe_ok : ∀ (a b : P278.Bridge.Bits) (p : P278.Bridge.BR P278.Geometry.Row),
+  P278.Bridge.safeB (P278.Bridge.initB p) (P278.Bridge.links a b) = true ↔
+    P278.Geometry.safe (P278.Bridge.decode a) (P278.Bridge.decode b) (P278.Bridge.unpack p)
+'P278.Bridge.safe_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.adv_ok : ∀ (a l : P278.Bridge.Bits) (p : P278.Bridge.BR P278.Geometry.Row) (b : P278.Bridge.Bits),
+  Option.map P278.Bridge.liftOut (P278.Bridge.advB a l p b) =
+    P278.Geometry.advance (P278.Bridge.decode a) (P278.Bridge.decode l) (P278.Bridge.unpack p) (P278.Bridge.decode b)
+'P278.Bridge.adv_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.eqR_ok : P278.Bridge.unpack P278.Bridge.eqR = Eq
+'P278.Bridge.eqR_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.step_ok : ∀ (i : P278.Bridge.BS) (b : P278.Bridge.Bits),
+  Option.map P278.Bridge.liftOut (P278.Bridge.stepB i b) =
+    P278.Geometry.step (P278.Bridge.unpackS i) (P278.Bridge.decode b)
+'P278.Bridge.step_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.finish_ok : ∀ (i : P278.Bridge.BS), P278.Bridge.finishB i = P278.Geometry.finish (P278.Bridge.unpackS i)
+'P278.Bridge.finish_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.equal_ok : ∀ (i j : P278.Bridge.BS), P278.Bridge.equalS i j = true → i = j
+'P278.Bridge.equal_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.ev_ins : ∀ {R : Type} [inst : CommRing R] (x y : R) (a : Strip.Mon) (p : Strip.Poly),
+  Strip.ev x y (Strip.ins a p) = Strip.valM x y a + Strip.ev x y p
+'Strip.ev_ins' depends on axioms: [propext, Quot.sound]
+@Strip.ev_plus : ∀ {R : Type} [inst : CommRing R] (x y : R) (p q : Strip.Poly),
+  Strip.ev x y (Strip.plus p q) = Strip.ev x y p + Strip.ev x y q
+'Strip.ev_plus' depends on axioms: [propext, Quot.sound]
+@Strip.ev_times : ∀ {R : Type} [inst : CommRing R] (x y : R) (a : Strip.Mon) (q : Strip.Poly),
+  Strip.ev x y (Strip.times a q) = Strip.valM x y a * Strip.ev x y q
+'Strip.ev_times' depends on axioms: [propext, Quot.sound]
+@Strip.ev_mul : ∀ {R : Type} [inst : CommRing R] (x y : R) (p q : Strip.Poly),
+  Strip.ev x y (Strip.mul p q) = Strip.ev x y p * Strip.ev x y q
+'Strip.ev_mul' depends on axioms: [propext, Quot.sound]
+@Strip.ev_adv : ∀ {R : Type} [inst : CommRing R] (x y : R) (Q : ℕ → Strip.Poly) (es : List Strip.Edge),
+  Strip.ev x y (Strip.advance Q es) = x * Strip.row y (fun j => Strip.ev x y (Q j)) es
+'Strip.ev_adv' depends on axioms: [propext, Quot.sound]
+P278.Growth.mulD_injective : Function.Injective P278.Growth.mulD
+'P278.Growth.mulD_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Growth.total_coeff : ∀ (j : Fin 4) (q : ℕ),
+  P278.Growth.clearDenom j (P278.Growth.total j) q = P278.Growth.numerator j q
+'P278.Growth.total_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Growth.clearDenom_injective : ∀ (j : Fin 4), Function.Injective (P278.Growth.clearDenom j)
+'P278.Growth.clearDenom_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Growth.coeff_iff : ∀ (j : Fin 4) (a : ℕ → ℝ),
+  (∀ (q : ℕ), P278.Growth.clearDenom j a q = P278.Growth.numerator j q) ↔ a = P278.Growth.total j
+'P278.Growth.coeff_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Growth.rate_of_coeff : ∀ (counts : ℕ → ℝ) (j : Fin 4),
+  (∀ (q : ℕ), P278.Growth.clearDenom j (fun k => counts (4 * k + ↑j)) q = P278.Growth.numerator j q) →
+    Filter.Tendsto (fun q => counts (4 * q + ↑j) ^ (1 / ↑(4 * q + ↑j))) Filter.atTop
+        (nhds (Real.goldenRatio ^ (1 / 4))) ∧
+      1 < Real.goldenRatio ^ (1 / 4)
+'P278.Growth.rate_of_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.row_coeff : ∀ {R : Type} [inst : CommRing R] (y : R) (n : ℕ) (z : ℕ → PowerSeries R) (es : List Strip.Edge),
+  (PowerSeries.coeff n) (Strip.row (PowerSeries.C y) z es) = Strip.row y (fun i => (PowerSeries.coeff n) (z i)) es
+'Strip.row_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.row_scale : ∀ {R : Type} [inst : CommRing R] (y c : R) (z : ℕ → R) (es : List Strip.Edge),
+  Strip.row y (fun i => c * z i) es = c * Strip.row y z es
+'Strip.row_scale' depends on axioms: [propext]
+@Strip.series_rec : ∀ {R : Type} [inst : CommRing R] (y : R) (g : ℕ → List Strip.Edge) (f : ℕ → Option ℕ) (i : ℕ),
+  Strip.series y g f i =
+    PowerSeries.C (Strip.fee y (f i)) + PowerSeries.X * Strip.row (PowerSeries.C y) (Strip.series y g f) (g i)
+'Strip.series_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.unique : ∀ {R : Type} [inst : CommRing R] (y : R) (g : ℕ → List Strip.Edge) (z w b : ℕ → PowerSeries R),
+  (∀ (i : ℕ), z i = b i + PowerSeries.X * Strip.row (PowerSeries.C y) z (g i)) →
+    (∀ (i : ℕ), w i = b i + PowerSeries.X * Strip.row (PowerSeries.C y) w (g i)) → z = w
+'Strip.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Strip.certify : ∀ {R : Type} [inst : CommRing R] (y : R) (g : ℕ → List Strip.Edge) (f : ℕ → Option ℕ)
+  (z : ℕ → PowerSeries R) (d : PowerSeries R),
+  (∀ (i : ℕ), z i = d * PowerSeries.C (Strip.fee y (f i)) + PowerSeries.X * Strip.row (PowerSeries.C y) z (g i)) →
+    ∀ (i : ℕ), z i = d * Strip.series y g f i
+'Strip.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.trim : (List.range 471).all P278.Bridge.trimRow = true
+'P278.Bridge.trim' does not depend on any axioms
+@P278.Bridge.trim_spec : ∀ {i : ℕ},
+  i < 471 →
+    (∀ e ∈ P278.Bridge.full.edges i, e.dst < 471 ∧ e.mask < 64) ∧
+      (P278.Bridge.full.terminal i = none ∨ P278.Bridge.useful i = true) ∧
+        (∀ e ∈ P278.Bridge.full.edges i, P278.Bridge.useful e.dst = true → P278.Bridge.useful i = true) ∧
+          Band.Six.core.edges i = List.filter (fun e => P278.Bridge.useful e.dst) (P278.Bridge.full.edges i)
+'P278.Bridge.trim_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Bridge.to_full : ∀ {i : ℕ} {w : List ℕ} {t : ℕ},
+  Band.Run Band.Six.core i w t → i < 471 → Band.Run P278.Bridge.full i w t ∧ ∀ m ∈ w, m < 64
+'P278.Bridge.to_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@P278.Bridge.to_core : ∀ {i : ℕ} {w : List ℕ} {t : ℕ},
+  Band.Run P278.Bridge.full i w t → i < 471 → Band.Run Band.Six.core i w t ∧ P278.Bridge.useful i = true
+'P278.Bridge.to_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+P278.Bridge.core_valid : ∀ (w : List ℕ) (t : ℕ), Band.Run Band.Six.core 0 w t → ∀ m ∈ w, m < 64
+'P278.Bridge.core_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.Six.verified : (List.range Band.Six.strip.size).all Band.Six.same = true
+'Band.Six.verified' depends on axioms: [propext]
+Band.Six.consistent : ∀ i < Band.Six.strip.size,
+  (List.map Band.Edge.mask (Band.Six.strip.edges i)).Nodup ∧
+    (∀ e ∈ Band.Six.strip.edges i, e.dst < Band.Six.strip.size) ∧
+      Band.Six.strip.terminal i = Strip.terminal i ∧ List.map Band.conv (Band.Six.strip.edges i) = Strip.edges i
+'Band.Six.consistent' depends on axioms: [propext, Quot.sound]
+Band.Six.unique_strip : Band.Deterministic Band.Six.strip
+'Band.Six.unique_strip' depends on axioms: [propext, Quot.sound]
+@Band.Six.at_width : ∀ {R : Type} [inst : CommRing R] (y : R) (n i : ℕ),
+  i < Band.Six.strip.size → Band.value y (Band.words Band.Six.strip n i) = Strip.walks y Strip.edges Strip.terminal n i
+'Band.Six.at_width' depends on axioms: [propext, Quot.sound]
+Band.mem_words : ∀ (g : Band.Graph) (n i : ℕ) (w : List ℕ) (t : ℕ),
+  (w, t) ∈ Band.words g n i ↔ w.length = n ∧ Band.Run g i w t
+'Band.mem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Band.words_unique : ∀ {g : Band.Graph},
+  Band.Deterministic g → ∀ (n i : ℕ), i < g.size → (List.map Prod.fst (Band.words g n i)).Nodup
+'Band.words_unique' depends on axioms: [propext, Quot.sound]
+@Band.pushed : ∀ {R : Type} [inst : CommRing R] (y : R) (ws : List Band.Item) (e : Band.Edge),
+  Band.value y (List.map (Band.push e) ws) = y ^ e.turns * Band.value y ws
+'Band.pushed' depends on axioms: [propext, Quot.sound]
+@Band.walks_value : ∀ {R : Type} [inst : CommRing R] (y : R) (g : Band.Graph) (n i : ℕ),
+  Band.value y (Band.words g n i) = Strip.walks y (fun j => List.map Band.conv (g.edges j)) g.terminal n i
+'Band.walks_value' depends on axioms: [propext, Quot.sound]
+def P278.Geometry.IsSnake : {n : ℕ} → P278.Geometry.Board n → Prop :=
+fun {n} S =>
+  Finset.Nonempty S ∧
+    (∀ p ∈ S, ∀ q ∈ S, (P278.Geometry.grid S).Reachable p q) ∧
+      (P278.Geometry.grid S).IsAcyclic ∧ ∀ p ∈ S, P278.Geometry.vdeg S p + P278.Geometry.hdeg S p ≤ 2
+def P278.Geometry.Turns : {n : ℕ} → P278.Geometry.Board n → ℕ :=
+fun {n} S => {p ∈ S | P278.Geometry.vdeg S p = 1 ∧ P278.Geometry.hdeg S p = 1}.card
+def P278.Geometry.Optimal : {n : ℕ} → P278.Geometry.Board n → Prop :=
+fun {n} S =>
+  P278.Geometry.IsSnake S ∧ ∀ (T : P278.Geometry.Board n), P278.Geometry.IsSnake T → Finset.card T ≤ Finset.card S
+def P278.Join.generating : {R : Type} → [CommRing R] → R → PowerSeries R :=
+fun {R} [CommRing R] y => PowerSeries.mk fun n => ∑ S, y ^ P278.Geometry.Turns ↑S
+def P278.Join.totalBoards : ℕ → ℕ :=
+fun n => Fintype.card { S // P278.Geometry.Optimal S }
+structure P278.Join.Answer : Prop
+number of parameters: 0
+fields:
+  P278.Join.Answer.area : ∀ (n : ℕ),
+      0 < n →
+        (∃ S, P278.Geometry.IsSnake S ∧ Finset.card S = Band.Six.maximumArea n) ∧
+          ∀ (S : P278.Geometry.Board n), P278.Geometry.IsSnake S → Finset.card S ≤ Band.Six.maximumArea n
+  P278.Join.Answer.empty : (PowerSeries.coeff 0) P278.Join.F = 0
+  P278.Join.Answer.terms : ∀ (n t : ℕ),
+      ((PowerSeries.coeff n) P278.Join.F).coeff t = ↑(Fintype.card { S // t = P278.Geometry.Turns ↑S })
+  P278.Join.Answer.identity : P278.Join.F =
+      P278.Join.first Polynomial.X * Ring.inverse (P278.Join.den Polynomial.X) ^ 2 +
+        P278.Join.second Polynomial.X * Ring.inverse (P278.Join.den Polynomial.X)
+  P278.Join.Answer.counts : ∀ (j : Fin 4) (q : ℕ), ↑(P278.Join.totalBoards (4 * q + ↑j)) = P278.Growth.total j q
+  P278.Join.Answer.asymptotics : ∀ (j : Fin 4),
+      Filter.Tendsto (fun q => ↑(P278.Join.totalBoards (4 * q + ↑j)) / (P278.Growth.poly j q * Real.goldenRatio ^ q))
+          Filter.atTop (nhds (P278.Growth.lead j)) ∧
+        0 < P278.Growth.lead j
+  P278.Join.Answer.growth : ∀ (j : Fin 4),
+      Filter.Tendsto (fun q => ↑(P278.Join.totalBoards (4 * q + ↑j)) ^ (1 / ↑(4 * q + ↑j))) Filter.atTop
+          (nhds (Real.goldenRatio ^ (1 / 4))) ∧
+        1 < Real.goldenRatio ^ (1 / 4)
+constructor:
+  P278.Join.Answer.mk
+    (area :
+      ∀ (n : ℕ),
+        0 < n →
+          (∃ S, P278.Geometry.IsSnake S ∧ Finset.card S = Band.Six.maximumArea n) ∧
+            ∀ (S : P278.Geometry.Board n), P278.Geometry.IsSnake S → Finset.card S ≤ Band.Six.maximumArea n)
+    (empty : (PowerSeries.coeff 0) P278.Join.F = 0)
+    (terms :
+      ∀ (n t : ℕ), ((PowerSeries.coeff n) P278.Join.F).coeff t = ↑(Fintype.card { S // t = P278.Geometry.Turns ↑S }))
+    (identity :
+      P278.Join.F =
+        P278.Join.first Polynomial.X * Ring.inverse (P278.Join.den Polynomial.X) ^ 2 +
+          P278.Join.second Polynomial.X * Ring.inverse (P278.Join.den Polynomial.X))
+    (counts : ∀ (j : Fin 4) (q : ℕ), ↑(P278.Join.totalBoards (4 * q + ↑j)) = P278.Growth.total j q)
+    (asymptotics :
+      ∀ (j : Fin 4),
+        Filter.Tendsto (fun q => ↑(P278.Join.totalBoards (4 * q + ↑j)) / (P278.Growth.poly j q * Real.goldenRatio ^ q))
+            Filter.atTop (nhds (P278.Growth.lead j)) ∧
+          0 < P278.Growth.lead j)
+    (growth :
+      ∀ (j : Fin 4),
+        Filter.Tendsto (fun q => ↑(P278.Join.totalBoards (4 * q + ↑j)) ^ (1 / ↑(4 * q + ↑j))) Filter.atTop
+            (nhds (Real.goldenRatio ^ (1 / 4))) ∧
+          1 < Real.goldenRatio ^ (1 / 4)) :
+    P278.Join.Answer
+def Six.Area : Prop :=
+∀ (n : ℕ),
+  0 < n →
+    (∃ S, P278.Geometry.IsSnake S ∧ Finset.card S = Band.Six.maximumArea n) ∧
+      ∀ (S : P278.Geometry.Board n), P278.Geometry.IsSnake S → Finset.card S ≤ Band.Six.maximumArea n
+def Six.Distribution : Prop :=
+∀ {R : Type} [inst : CommRing R] (y : R),
+  P278.Join.generating y =
+    P278.Join.first y * Ring.inverse (P278.Join.den y) ^ 2 + P278.Join.second y * Ring.inverse (P278.Join.den y)
+def Six.Exact : Prop :=
+∀ (j : Fin 4) (q : ℕ), ↑(P278.Join.totalBoards (4 * q + ↑j)) = P278.Growth.total j q
+def Six.Asymptotics : Prop :=
+∀ (j : Fin 4),
+  Filter.Tendsto (fun q => ↑(P278.Join.totalBoards (4 * q + ↑j)) / (P278.Growth.poly j q * Real.goldenRatio ^ q))
+      Filter.atTop (nhds (P278.Growth.lead j)) ∧
+    0 < P278.Growth.lead j
+def Six.Exponential : Prop :=
+∀ (j : Fin 4),
+  Filter.Tendsto (fun q => ↑(P278.Join.totalBoards (4 * q + ↑j)) ^ (1 / ↑(4 * q + ↑j))) Filter.atTop
+      (nhds (Real.goldenRatio ^ (1 / 4))) ∧
+    1 < Real.goldenRatio ^ (1 / 4)
+def Six.Complete : Prop :=
+P278.Join.Answer

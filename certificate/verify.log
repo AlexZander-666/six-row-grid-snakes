@@ -1,0 +1,12 @@
+full cell rebuild: 471 profiles 4795 arcs 403 useful
+tight incoming/outgoing witnesses for all 403 states, checked 4012 edges
+forward band: 251 states 423 labelled edges 23 terminals, exact multiset match
+n 1 full distribution total 21 max 6 turns [(0, 1)]
+n 2 full distribution total 230 max 9 turns [(4, 4), (5, 4)]
+n 3 full distribution total 1615 max 14 turns [(8, 2)]
+n 4 full distribution total 10248 max 17 turns [(6, 4), (7, 4), (8, 12), (9, 8), (10, 4)]
+n 5 full distribution total 61195 max 21 turns [(10, 4)]
+n 6 full distribution total 334572 max 24 turns [(8, 16), (9, 16), (10, 56), (11, 32), (12, 16)]
+independent suffix counts: all 251 rows of degree 25 vanish after D^2
+all 113 reduced numerator terms, every width, all four specializations checked
+PASS: standalone checker complete

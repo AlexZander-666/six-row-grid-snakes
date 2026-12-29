@@ -1,0 +1,5 @@
+changed one numerator exponent without changing y=1: rejected at width 1
+removed exactly one initial label 59: width 3 lost one of two reflected sets
+odd side change 191 -> 157 at width 7: (59, 45, 55, 16, 55, 45, 59) area 29, turns 18
+dropped only virtual terminal turns: width 3 {8: 2} -> {5: 2}
+PASS: negative variants distinguished and original calculations restored
